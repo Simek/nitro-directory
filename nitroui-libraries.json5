@@ -100,7 +100,7 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-google-signin/tree/main/packages/nitro-google-signin',
+    githubUrl: 'https://github.com/nhonn/nitro-google-signin/tree/master/packages/nitro-google-signin',
     npmPkg: 'nitro-google-signin',
     ios: true,
     android: true,
