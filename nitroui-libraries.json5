@@ -83,6 +83,12 @@
     android: true,
   },
   {
+    githubUrl: 'https://github.com/nhonn/nitro-google-signin/tree/main/packages/nitro-google-signin',
+    npmPkg: 'nitro-google-signin',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/callstack/nitro-ui-testing-library/tree/main/packages/testing-library',
     npmPkg: 'nitro-ui-testing-library',
     ios: true,
