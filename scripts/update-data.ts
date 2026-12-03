@@ -36,23 +36,33 @@ async function readChangedEntries(entries: DirectoryEntry[]): Promise<DirectoryE
     return entries;
   }
 
-  const pathResult = Bun.spawnSync(['git', 'ls-tree', '--name-only', baseSha, '--', 'nitroui-libraries.json5']);
-  if (pathResult.exitCode !== 0) {
-    throw new Error(
-      `Failed to inspect nitroui-libraries.json5 at ${baseSha}: ${new TextDecoder().decode(pathResult.stderr)}`
-    );
+  const repository = process.env.GITHUB_REPOSITORY;
+  const [owner, repo] = repository?.split('/') ?? [];
+  if (!owner || !repo) {
+    throw new Error('GITHUB_REPOSITORY is required when checking changed package entries');
   }
 
-  if (!new TextDecoder().decode(pathResult.stdout).trim()) {
+  const url = new URL(
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/nitroui-libraries.json5`
+  );
+  url.searchParams.set('ref', baseSha);
+
+  const response = await fetch(url, { headers: getGitHubHeaders() });
+  if (response.status === 404) {
     return entries;
   }
 
-  const result = Bun.spawnSync(['git', 'show', `${baseSha}:nitroui-libraries.json5`]);
-  if (result.exitCode !== 0) {
-    throw new Error(`Failed to read nitroui-libraries.json5 at ${baseSha}: ${new TextDecoder().decode(result.stderr)}`);
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`);
   }
 
-  const previousCatalog: unknown = Bun.JSON5.parse(new TextDecoder().decode(result.stdout));
+  const content: GitHubContent = await response.json();
+  if (content.encoding !== 'base64' || typeof content.content !== 'string') {
+    throw new Error(`GitHub did not return nitroui-libraries.json5 content at ${baseSha}`);
+  }
+
+  const previousCatalog: unknown = Bun.JSON5.parse(Buffer.from(content.content, 'base64').toString('utf8'));
   if (!Array.isArray(previousCatalog)) {
     throw new Error(`${baseSha}:nitroui-libraries.json5 must contain an array`);
   }
