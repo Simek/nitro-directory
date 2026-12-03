@@ -83,11 +83,6 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-apple-signin/tree/main/packages/nitro-apple-signin',
-    npmPkg: 'nitro-apple-signin',
-    ios: true,
-  },
-  {
     githubUrl: 'https://github.com/callstack/nitro-ui-testing-library/tree/main/packages/testing-library',
     npmPkg: 'nitro-ui-testing-library',
     ios: true,
@@ -103,5 +98,10 @@
     githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitrowind-native',
     ios: true,
     android: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-apple-signin/tree/main/packages/nitro-apple-signin',
+    npmPkg: 'nitro-apple-signin',
+    ios: true,
   },
 ]
