@@ -106,7 +106,7 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-apple-signin/tree/main/packages/nitro-apple-signin',
+    githubUrl: 'https://github.com/nhonn/nitro-apple-signin/tree/master/packages/nitro-apple-signin',
     npmPkg: 'nitro-apple-signin',
     ios: true,
   },
