@@ -110,4 +110,10 @@
     npmPkg: 'nitro-apple-signin',
     ios: true,
   },
+  {
+    githubUrl: 'https://github.com/Doko-Demo-Doa/nitro-pdf-editor/tree/main/packages/nitro-ui-pdf-editor',
+    npmPkg: 'nitro-ui-pdf-editor',
+    ios: true,
+    android: true,
+  },
 ]
