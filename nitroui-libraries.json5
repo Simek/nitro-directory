@@ -110,4 +110,9 @@
     npmPkg: 'nitro-apple-signin',
     ios: true,
   },
+  {
+    githubUrl: 'https://github.com/trentiums/nitro-ui-contacts',
+    ios: true,
+    android: true,
+  },
 ]
