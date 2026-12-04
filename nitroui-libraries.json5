@@ -144,4 +144,15 @@
     githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
     macos: true,
   },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield-cli',
+    ios: true,
+    android: true,
+    dev: true,
+  },
 ]
