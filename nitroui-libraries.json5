@@ -110,4 +110,10 @@
     npmPkg: 'nitro-apple-signin',
     ios: true,
   },
+  {
+    githubUrl: 'https://github.com/ramssutharr/nitro-collapsible-tabs',
+    npmPkg: 'nitro-collapsible-tabs',
+    ios: true,
+    android: true,
+  },
 ]
