@@ -492,5 +492,28 @@
     "pushedAt": "2026-12-03T13:11:29Z",
     "archived": false,
     "npmDownloads": null
+  },
+  {
+    "githubUrl": "https://github.com/ramssutharr/nitro-collapsible-tabs",
+    "npmPkg": "nitro-collapsible-tabs",
+    "ios": true,
+    "android": true,
+    "version": "0.1.0",
+    "description": "Native scrolling, a collapsible profile header, and pinned tabs for Margelo NitroUI.",
+    "license": "MIT",
+    "homepage": "https://github.com/ramssutharr/nitro-collapsible-tabs#readme",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/ramssutharr/nitro-collapsible-tabs.git"
+    },
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "watchers": 0,
+    "createdAt": "2026-12-04T09:27:09Z",
+    "updatedAt": "2026-12-04T09:29:21Z",
+    "pushedAt": "2026-12-04T09:29:16Z",
+    "archived": false,
+    "npmDownloads": null
   }
 ]
