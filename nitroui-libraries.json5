@@ -110,4 +110,10 @@
     npmPkg: 'nitro-apple-signin',
     ios: true,
   },
+  {
+    githubUrl: 'https://github.com/software-mansion/react-native-audio-api/tree/feat%2Fnitro-example-app/packages/nitro-audio-api',
+    npmPkg: 'nitro-audio-api',
+    ios: true,
+    android: true,
+  },
 ]
