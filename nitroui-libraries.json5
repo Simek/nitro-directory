@@ -116,4 +116,38 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui-containers',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui-controls',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/JoaoPauloCMarra/nitro-markdown/tree/main/packages/nitro-markdown',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/voidhashcom/voidhash/tree/main/libraries/nitro-ui',
+    npmPkg: '@voidhash/nitro-ui',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-desktop',
+    macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
+    macos: true,
+  },
 ]

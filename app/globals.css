@@ -92,6 +92,48 @@ html {
   }
 }
 
+/* ANIMATIONS */
+
+.select-list-wrapper {
+  @apply pointer-events-none hidden opacity-0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply duration-0;
+  }
+
+  &[data-open='true'] {
+    @apply pointer-events-auto block opacity-100;
+
+    @starting-style {
+      @apply opacity-0;
+    }
+  }
+}
+
+.tooltip-wrapper {
+  @apply pointer-events-none hidden opacity-0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply duration-0;
+  }
+
+  &[data-open='true'] {
+    @apply block opacity-100;
+
+    @starting-style {
+      @apply opacity-0;
+    }
+  }
+}
+
 /* A11Y */
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,5 +151,5 @@ html {
 
 .package-search-input::-webkit-search-cancel-button,
 .package-search-input::-ms-clear {
-  display: none;
+  @apply hidden;
 }

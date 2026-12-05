@@ -5,6 +5,7 @@ export type DirectoryEntry = {
   npmPkg?: string;
   ios?: boolean;
   android?: boolean;
+  macos?: boolean;
   dev?: boolean;
 };
 
@@ -55,11 +56,6 @@ export type PackageMetadata = {
   repository?: string | { type?: string; url?: string; directory?: string };
 };
 
-export type DownloadsResponse = {
-  downloads?: number | Array<{ downloads: number }>;
-  error?: string;
-};
-
 export type LibraryMetric = {
   label: string;
   value: string;
@@ -67,3 +63,5 @@ export type LibraryMetric = {
   href?: string;
   small?: boolean;
 };
+
+export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars';
