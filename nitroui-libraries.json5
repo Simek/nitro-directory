@@ -144,4 +144,10 @@
     githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
     macos: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-sketch/tree/master/packages/nitro-ui-sketch',
+    npmPkg: 'nitro-ui-sketch',
+    ios: true,
+    android: true,
+  },
 ]
