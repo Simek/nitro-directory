@@ -111,6 +111,12 @@
     ios: true,
   },
   {
+    githubUrl: 'https://github.com/nhonn/nitro-view-shot/tree/master/packages/nitro-view-shot',
+    npmPkg: 'nitro-view-shot',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui-containers',
     ios: true,
     android: true,
