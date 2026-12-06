@@ -144,4 +144,14 @@
     githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
     macos: true,
   },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-web-browser',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/better-auth-nitro-ui',
+    ios: true,
+    android: true,
+  },
 ]
