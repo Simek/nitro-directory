@@ -101,13 +101,11 @@
   },
   {
     githubUrl: 'https://github.com/nhonn/nitro-google-signin/tree/master/packages/nitro-google-signin',
-    npmPkg: 'nitro-google-signin',
     ios: true,
     android: true,
   },
   {
     githubUrl: 'https://github.com/nhonn/nitro-apple-signin/tree/master/packages/nitro-apple-signin',
-    npmPkg: 'nitro-apple-signin',
     ios: true,
   },
   {
@@ -143,5 +141,86 @@
   {
     githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
     macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-admob',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-tracking-transparency/tree/main/package',
+    npmPkg: 'nitro-ui-tracking-transparency',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-video/tree/main/package',
+    npmPkg: 'nitro-ui-video',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-media-library/tree/main/package',
+    npmPkg: 'nitro-ui-media-library',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-screen-orientation/tree/main/package',
+    npmPkg: 'nitro-ui-screen-orientation',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/Doko-Demo-Doa/nitro-pdf-editor/tree/main/packages/nitro-ui-pdf-editor',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gugell/nitro-ui-maps/tree/main/packages/core',
+    npmPkg: '@gugell/nitro-ui-maps',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gugell/nitro-ui-maps/tree/main/packages/maplibre',
+    npmPkg: '@gugell/nitro-ui-maps',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-view',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-screen',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-processors',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/better-auth-nitro-ui',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-web-browser',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/l2hyunwoo/react-native-nitro-cookies/tree/main/package',
+    ios: true,
+    android: true,
   },
 ]
