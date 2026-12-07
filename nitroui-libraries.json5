@@ -199,6 +199,16 @@
     android: true,
   },
   {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-web-compat',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-e2ee',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-screen',
     ios: true,
     android: true,
