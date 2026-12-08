@@ -6,7 +6,7 @@ type Props = {
 
 export default function LibraryBadge({ label }: Props) {
   return (
-    <div className="bg-rule/80 text-muted flex items-center gap-0.5 rounded-sm px-2 py-1 text-xs font-medium">
+    <div className="bg-rule/70 text-muted flex items-center gap-0.5 rounded-sm px-2 py-1 text-xs font-medium">
       <CheckIcon size={12} className="mr-1" aria-hidden="true" />
       {label}
     </div>

@@ -1,4 +1,10 @@
-import { DirectoryEntry, EnrichedEntry, GitHubContent, GitHubRepository, PackageMetadata } from '~/lib/types';
+import {
+  type DirectoryEntry,
+  type EnrichedEntry,
+  type GitHubContent,
+  type GitHubRepository,
+  type PackageMetadata,
+} from '~/lib/types';
 
 const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
 const outputPath = `${import.meta.dir}/../public/data.json`;
