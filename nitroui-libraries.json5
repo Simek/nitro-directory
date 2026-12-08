@@ -111,12 +111,6 @@
     ios: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-device-info/tree/master/packages/nitro-device-info',
-    npmPkg: 'nitro-device-info',
-    ios: true,
-    android: true,
-  },
-  {
     githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui-containers',
     ios: true,
     android: true,
@@ -149,5 +143,10 @@
   {
     githubUrl: 'https://github.com/imranbarbhuiya/nitro-ui-desktop/tree/main/packages/nitro-ui-macos',
     macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-device-info/tree/master/packages/nitro-device-info',
+    ios: true,
+    android: true,
   },
 ]
