@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
+import AgentPromptButton from '~/components/AgentPromptButton';
 import Footer from '~/components/Footer';
 import GridJoiner from '~/components/GridJoiner';
 import Header from '~/components/Header';
@@ -65,6 +66,7 @@ export default function HomeScene() {
           <h2 className="text-muted font-light">
             Browse open-source packages and find the best ones for your current or next project.
           </h2>
+          <AgentPromptButton />
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
