@@ -12,7 +12,7 @@ import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
 import Tooltip from '~/components/Tooltip';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
-import { countFormatter, dateFormatter, isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
+import { countFormatter, dateFormatter, dateTimeFormatter, isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
 
 type Props = {
   library: EnrichedEntry;
@@ -83,7 +83,13 @@ export default function LibraryTile({ library }: Props) {
             </div>
           )}
           <Tooltip
-            content="Last updated"
+            content={
+              <>
+                Last updated
+                <br />
+                {dateTimeFormatter.format(new Date(library.updatedAt))}
+              </>
+            }
             className={tw(
               'text-muted ml-auto flex items-center gap-1 self-start text-xs font-light',
               'max-sm:col-start-2 max-sm:row-start-1'

@@ -12,6 +12,7 @@ import { tw } from '~/lib/utils';
 
 export default function HomeScene() {
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -33,6 +34,7 @@ export default function HomeScene() {
   useEffect(() => {
     function syncQuery() {
       setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+      setPage(1);
     }
 
     syncQuery();
@@ -42,6 +44,7 @@ export default function HomeScene() {
 
   function updateQuery(value: string) {
     setQuery(value);
+    setPage(1);
 
     const url = new URL(window.location.href);
     if (value.trim()) {
@@ -65,7 +68,7 @@ export default function HomeScene() {
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
-        <LibrariesList query={query} onQueryChange={updateQuery} />
+        <LibrariesList query={query} page={page} onPageChange={setPage} onQueryChange={updateQuery} />
       </main>
       <Footer />
     </div>
