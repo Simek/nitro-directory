@@ -11,7 +11,7 @@
   --paper: rgb(243, 240, 232);
   --paper-raised: rgb(250, 248, 243);
   --ink: oklab(0.294962 0.0251985 0.0212134 / 0.9);
-  --muted: rgb(122, 104, 94);
+  --muted: rgb(112, 96, 86);
   --rule: rgb(228, 213, 200);
   --pencil: rgb(255, 122, 51);
   --pencil-primary: rgb(255, 90, 11);
@@ -24,7 +24,7 @@
   --paper: rgb(26, 18, 14);
   --paper-raised: rgb(34, 24, 15);
   --ink: #f5f3ed;
-  --muted: rgb(179, 163, 150);
+  --muted: rgb(189, 173, 159);
   --rule: rgb(58, 42, 34);
   --pencil: rgb(255, 122, 51);
   --pencil-primary: rgb(255, 90, 11);
@@ -38,7 +38,7 @@
     --paper: rgb(26, 18, 14);
     --paper-raised: rgb(34, 24, 15);
     --ink: #f5f3ed;
-    --muted: rgb(179, 163, 150);
+    --muted: rgb(189, 173, 159);
     --rule: rgb(58, 42, 34);
     --pencil: rgb(255, 122, 51);
     --pencil-primary: rgb(255, 90, 11);
