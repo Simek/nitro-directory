@@ -4,6 +4,7 @@ import { SortAscendingIcon, SortDescendingIcon } from '@phosphor-icons/react/ssr
 import { useState } from 'react';
 import useSWR from 'swr';
 
+import LibrariesErrorBox from '~/components/LibrariesErrorBox';
 import LibrariesSkeleton from '~/components/LibrariesSkeleton';
 import LibraryTile from '~/components/LibraryTile';
 import Pagination from '~/components/Pagination';
@@ -45,15 +46,19 @@ export default function LibrariesList({ page, query, onPageChange, onQueryChange
     error,
     isLoading,
     mutate,
-  } = useSWR<PaginatedLibrariesResponse>(`/api/data?${searchParams}`, async (url: string) => {
-    const response = await fetch(url, { cache: 'no-store' });
+  } = useSWR<PaginatedLibrariesResponse>(
+    `/api/data?${searchParams}`,
+    async (url: string) => {
+      const response = await fetch(url, { cache: 'no-store' });
 
-    if (!response.ok) {
-      throw new Error(`Failed to load package data (${response.status})`);
-    }
+      if (!response.ok) {
+        throw new Error(`Failed to load package data (${response.status})`);
+      }
 
-    return response.json();
-  });
+      return response.json();
+    },
+    { keepPreviousData: true }
+  );
 
   const pageCount = libraries?.pagination.totalPages ?? 0;
   const itemCount = libraries?.pagination.totalItems ?? 0;
@@ -87,7 +92,9 @@ export default function LibrariesList({ page, query, onPageChange, onQueryChange
           </div>
         </div>
         <div className="flex items-center gap-2.5 max-sm:min-w-full max-sm:flex-wrap max-sm:justify-end max-sm:gap-2">
-          {pageCount > 1 && <Pagination page={page} totalPages={pageCount} onPageChange={onPageChange} />}
+          {pageCount > 1 && (
+            <Pagination page={page} totalPages={pageCount} onPageChange={onPageChange} loading={isLoading} />
+          )}
           <div className="min-w-32 flex-1">
             <span id="libraries-sort-label" className="sr-only">
               Sort packages
@@ -124,23 +131,24 @@ export default function LibrariesList({ page, query, onPageChange, onQueryChange
           </Tooltip>
         </div>
       </div>
+      {error && libraries && (
+        <LibrariesErrorBox
+          message="Couldn’t refresh packages. Showing the previous results."
+          onClick={async () => {
+            await mutate();
+          }}
+          className="mb-4"
+        />
+      )}
       {isLoading && !libraries ? (
         <LibrariesSkeleton />
       ) : error && !libraries ? (
-        <div role="alert" className="border-rule flex flex-wrap items-center justify-between gap-4 border px-5 py-4">
-          <p className="text-muted text-sm">Couldn’t load packages. Check your connection and try again.</p>
-          <button
-            type="button"
-            onClick={async () => {
-              await mutate();
-            }}
-            className={tw(
-              'border-rule text-ink hover:border-pencil rounded-sm border px-3 py-2 text-sm',
-              FOCUS_ACTIVE_CLASSES
-            )}>
-            Retry
-          </button>
-        </div>
+        <LibrariesErrorBox
+          message="Couldn’t load packages. Check your connection and try again."
+          onClick={async () => {
+            await mutate();
+          }}
+        />
       ) : libraries && libraries.data.length > 0 ? (
         <>
           <div className="grid gap-3.5">
@@ -150,7 +158,13 @@ export default function LibrariesList({ page, query, onPageChange, onQueryChange
           </div>
           {pageCount > 1 && (
             <div className="mt-5 flex justify-end">
-              <Pagination page={page} totalPages={pageCount} onPageChange={changePageFromBottom} announcePageChange />
+              <Pagination
+                page={page}
+                totalPages={pageCount}
+                onPageChange={changePageFromBottom}
+                announcePageChange
+                loading={isLoading}
+              />
             </div>
           )}
         </>
