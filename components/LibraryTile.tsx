@@ -10,14 +10,9 @@ import {
 
 import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
+import Tooltip from '~/components/Tooltip';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
-import { isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
-
-const countFormatter = new Intl.NumberFormat('en-US');
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeZone: 'UTC',
-});
+import { countFormatter, dateFormatter, dateTimeFormatter, isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
 
 type Props = {
   library: EnrichedEntry;
@@ -87,21 +82,29 @@ export default function LibraryTile({ library }: Props) {
               )}
             </div>
           )}
-          <div
+          <Tooltip
+            content={
+              <>
+                Last updated
+                <br />
+                {dateTimeFormatter.format(new Date(library.updatedAt))}
+              </>
+            }
             className={tw(
-              'text-muted ml-auto flex items-center gap-1 text-xs font-light',
+              'text-muted ml-auto flex items-center gap-1 self-start text-xs font-light',
               'max-sm:col-start-2 max-sm:row-start-1'
             )}>
             <time dateTime={library.updatedAt}>{dateFormatter.format(new Date(library.updatedAt))}</time>
             <CalendarDotsIcon className="text-muted shrink-0 max-sm:hidden" aria-hidden="true" />
-          </div>
+          </Tooltip>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {library.android && <LibraryBadge label="Android" />}
           {library.ios && <LibraryBadge label="iOS" />}
+          {library.macos && <LibraryBadge label="macOS" />}
           {library.dev && <LibraryBadge label="Developer tool" />}
         </div>
-        <p className="text-muted text-sm leading-6">{library.description || 'No description provided yet.'}</p>
+        <p className="text-muted/60 text-sm leading-6">{library.description ?? 'No description provided yet.'}</p>
       </div>
       <dl
         className={tw(

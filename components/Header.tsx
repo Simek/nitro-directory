@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import DirectoryLogo from '~/components/DirectoryLogo';
 import GridJoiner from '~/components/GridJoiner';
 import KeyboardShortcut from '~/components/KeyboardShortcut';
+import Tooltip from '~/components/Tooltip';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
@@ -59,19 +60,24 @@ export default function Header({ query, onQueryChange }: Props) {
         )}
         href="https://nitro.directory"
         aria-label="Nitro Directory">
-        <DirectoryLogo />
+        <DirectoryLogo className="max-sm:w-5" />
         <span>
           NitroUI <span className="text-muted">Directory</span>
         </span>
       </a>
       <div
         className={tw(
-          'group bg-paper-raised border-rule text-muted flex h-10 w-full min-w-0 items-center gap-2 border px-3',
+          'group bg-paper-raised border-rule text-muted relative flex h-10 w-full min-w-0 items-center gap-2 border px-2.5',
+          'hover:border-pencil/50 hover:focus-within:border-pencil',
           'focus-within:border-pencil',
           'max-lg:col-span-2 max-lg:row-start-2 max-sm:h-9 max-sm:px-2'
         )}>
-        <label className="flex min-w-0 flex-1 items-center gap-2">
-          <MagnifyingGlassIcon size={16} className="group-focus-within:text-pencil shrink-0" aria-hidden="true" />
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+          <MagnifyingGlassIcon
+            size={16}
+            className="group-focus-within:text-pencil pointer-events-none shrink-0"
+            aria-hidden="true"
+          />
           <input
             ref={searchInputRef}
             type="search"
@@ -91,7 +97,11 @@ export default function Header({ query, onQueryChange }: Props) {
                 }
               }
             }}
-            className="package-search-input text-ink placeholder:text-muted min-w-0 flex-1 border-0 bg-transparent text-sm outline-none max-sm:text-xs"
+            className={tw(
+              'package-search-input text-ink absolute inset-0 min-w-0 flex-1 border-0 bg-transparent px-8.5 text-sm outline-none',
+              'placeholder:text-muted',
+              'max-sm:text-xs'
+            )}
           />
           {!query && shortcutModifier && (
             <span className="text-muted pointer-events-none inline-flex shrink-0 items-center gap-1 font-mono text-[10px] select-none group-focus-within:hidden max-sm:hidden">
@@ -107,7 +117,7 @@ export default function Header({ query, onQueryChange }: Props) {
               <KeyboardShortcut>Esc</KeyboardShortcut>
             </span>
           )}
-        </label>
+        </div>
         {query && (
           <button
             type="button"
@@ -123,31 +133,33 @@ export default function Header({ query, onQueryChange }: Props) {
         )}
       </div>
       <div className="flex shrink-0 items-center gap-3 justify-self-end max-lg:col-start-2 max-lg:row-start-1 max-sm:gap-1">
-        <button
-          type="button"
-          aria-label="Cycle color theme"
-          onClick={toggleTheme}
-          className={tw(
-            'text-muted inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0',
-            'hover:text-pencil',
-            FOCUS_ACTIVE_CLASSES
-          )}>
-          <CircleHalfIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-automatic transition-colors"
-            aria-hidden="true"
-          />
-          <SunIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-light transition-colors"
-            aria-hidden="true"
-          />
-          <MoonIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-dark transition-colors"
-            aria-hidden="true"
-          />
-        </button>
+        <Tooltip content="Toggle theme" sideOffset={0}>
+          <button
+            type="button"
+            aria-label="Cycle color theme"
+            onClick={toggleTheme}
+            className={tw(
+              'text-muted inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0',
+              'hover:text-pencil',
+              FOCUS_ACTIVE_CLASSES
+            )}>
+            <CircleHalfIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-automatic transition-colors"
+              aria-hidden="true"
+            />
+            <SunIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-light transition-colors"
+              aria-hidden="true"
+            />
+            <MoonIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-dark transition-colors"
+              aria-hidden="true"
+            />
+          </button>
+        </Tooltip>
         <a
           href="https://github.com/simek/nitro-directory"
           target="_blank"
