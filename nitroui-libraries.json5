@@ -321,4 +321,9 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/EricPKerr/nitro-geolocation',
+    ios: true,
+    android: true,
+  },
 ]
