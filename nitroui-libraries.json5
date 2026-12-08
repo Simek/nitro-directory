@@ -331,4 +331,16 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/sakhnyuk/nucss/tree/main/packages/core',
+    npmPkg: '@nucss/core',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/sakhnyuk/nucss/tree/main/packages/tailwind',
+    npmPkg: '@nucss/tailwind',
+    ios: true,
+    android: true,
+  },
 ]
