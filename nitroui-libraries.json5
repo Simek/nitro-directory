@@ -326,4 +326,9 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/yash-vaghela21/nitro-ui-media-picker/tree/main/packages/nitro-ui-media-picker',
+    ios: true,
+    android: true,
+  },
 ]
