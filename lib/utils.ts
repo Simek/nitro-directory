@@ -7,6 +7,12 @@ export const dateFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
+export const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeStyle: 'medium',
+  timeZone: 'UTC',
+  hourCycle: 'h24',
+});
 
 export function tw(...classes: (string | false | null | undefined)[]) {
   return twMerge(classes.filter(Boolean).join(' '));

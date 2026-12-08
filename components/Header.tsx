@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import DirectoryLogo from '~/components/DirectoryLogo';
 import GridJoiner from '~/components/GridJoiner';
 import KeyboardShortcut from '~/components/KeyboardShortcut';
+import Tooltip from '~/components/Tooltip';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
@@ -132,31 +133,33 @@ export default function Header({ query, onQueryChange }: Props) {
         )}
       </div>
       <div className="flex shrink-0 items-center gap-3 justify-self-end max-lg:col-start-2 max-lg:row-start-1 max-sm:gap-1">
-        <button
-          type="button"
-          aria-label="Cycle color theme"
-          onClick={toggleTheme}
-          className={tw(
-            'text-muted inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0',
-            'hover:text-pencil',
-            FOCUS_ACTIVE_CLASSES
-          )}>
-          <CircleHalfIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-automatic transition-colors"
-            aria-hidden="true"
-          />
-          <SunIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-light transition-colors"
-            aria-hidden="true"
-          />
-          <MoonIcon
-            size={20}
-            className="theme-toggle-icon theme-toggle-icon-dark transition-colors"
-            aria-hidden="true"
-          />
-        </button>
+        <Tooltip content="Toggle theme" sideOffset={0}>
+          <button
+            type="button"
+            aria-label="Cycle color theme"
+            onClick={toggleTheme}
+            className={tw(
+              'text-muted inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0',
+              'hover:text-pencil',
+              FOCUS_ACTIVE_CLASSES
+            )}>
+            <CircleHalfIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-automatic transition-colors"
+              aria-hidden="true"
+            />
+            <SunIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-light transition-colors"
+              aria-hidden="true"
+            />
+            <MoonIcon
+              size={20}
+              className="theme-toggle-icon theme-toggle-icon-dark transition-colors"
+              aria-hidden="true"
+            />
+          </button>
+        </Tooltip>
         <a
           href="https://github.com/simek/nitro-directory"
           target="_blank"

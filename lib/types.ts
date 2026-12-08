@@ -5,6 +5,7 @@ export type DirectoryEntry = {
   npmPkg?: string;
   ios?: boolean;
   android?: boolean;
+  macos?: boolean;
   dev?: boolean;
 };
 
@@ -64,3 +65,13 @@ export type LibraryMetric = {
 };
 
 export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars';
+
+export type PaginatedLibrariesResponse = {
+  data: EnrichedEntry[];
+  pagination: {
+    currentPage: number;
+    pageSize: number;
+    totalItems: number;
+    totalPages: number;
+  };
+};

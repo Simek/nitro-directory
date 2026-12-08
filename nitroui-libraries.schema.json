@@ -25,6 +25,11 @@
         "title": "Package supports Android",
         "default": false
       },
+      "macos": {
+        "type": "boolean",
+        "title": "Package supports macOS",
+        "default": false
+      },
       "dev": {
         "type": "boolean",
         "title": "Package is a Development Tool (should be installed as `devDependency` or used via `npx/bunx`)",
