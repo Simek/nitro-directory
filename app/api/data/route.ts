@@ -1,13 +1,18 @@
-import { type EnrichedEntry, type LibrarySort } from '~/lib/types';
+import { type EnrichedEntry, type LibraryPlatform, type LibrarySort } from '~/lib/types';
 import { compareLibraries } from '~/lib/utils';
 import data from '~/public/data.json';
 
 export const revalidate = 3600;
 
 const PAGE_SIZE = 20;
+const ERROR_HEADERS = { status: 400, headers: { 'Cache-Control': 'no-store' } };
 
 function isLibrarySort(value: string): value is LibrarySort {
   return value === 'updated' || value === 'added' || value === 'downloads' || value === 'stars';
+}
+
+function isLibraryPlatform(value: string): value is LibraryPlatform {
+  return value === 'android' || value === 'ios' || value === 'macos';
 }
 
 export function GET(request: Request) {
@@ -15,31 +20,33 @@ export function GET(request: Request) {
   const pageValue = searchParams.get('page') ?? '1';
   const sortValue = searchParams.get('sort') ?? 'updated';
   const directionValue = searchParams.get('direction') ?? 'desc';
+  const platformValues = searchParams.getAll('platform').flatMap(value => value.split(','));
 
   if (!/^[1-9]\d*$/.test(pageValue) || !Number.isSafeInteger(Number(pageValue))) {
-    return Response.json(
-      { error: 'Page must be a positive integer.' },
-      { status: 400, headers: { 'Cache-Control': 'no-store' } }
-    );
+    return Response.json({ error: 'Page must be a positive integer.' }, ERROR_HEADERS);
   }
 
   if (!isLibrarySort(sortValue)) {
-    return Response.json(
-      { error: 'Sort must be one of: updated, added, downloads, stars.' },
-      { status: 400, headers: { 'Cache-Control': 'no-store' } }
-    );
+    return Response.json({ error: 'Sort must be one of: `updated`, `added`, `downloads` or `stars`.' }, ERROR_HEADERS);
   }
 
   if (directionValue !== 'asc' && directionValue !== 'desc') {
-    return Response.json(
-      { error: 'Direction must be either asc or desc.' },
-      { status: 400, headers: { 'Cache-Control': 'no-store' } }
-    );
+    return Response.json({ error: 'Direction must be either `asc` or `desc`.' }, ERROR_HEADERS);
   }
 
+  if (platformValues.some(value => !isLibraryPlatform(value))) {
+    return Response.json({ error: 'Platform must be one of: `android`, `ios` or `macos`.' }, ERROR_HEADERS);
+  }
+
+  const platforms = platformValues.filter(isLibraryPlatform);
   const query = searchParams.get('q')?.trim().toLowerCase() ?? '';
+
   const filteredData = (data as EnrichedEntry[])
     .filter(library => {
+      if (platforms.length > 0 && !platforms.some(platform => library[platform])) {
+        return false;
+      }
+
       if (!query) {
         return true;
       }
@@ -67,6 +74,7 @@ export function GET(request: Request) {
     },
     {
       headers: {
+        'Access-Control-Allow-Origin': '*',
         'Cache-Control': 'public, max-age=3600, s-maxage=3600',
         'Content-Type': 'application/json; charset=utf-8',
       },

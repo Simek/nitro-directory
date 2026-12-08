@@ -65,6 +65,7 @@ export type LibraryMetric = {
 };
 
 export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars';
+export type LibraryPlatform = 'android' | 'ios' | 'macos';
 
 export type PaginatedLibrariesResponse = {
   data: EnrichedEntry[];
