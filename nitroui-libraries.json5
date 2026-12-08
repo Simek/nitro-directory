@@ -109,6 +109,12 @@
     ios: true,
   },
   {
+    githubUrl: 'https://github.com/nhonn/nitro-view-shot/tree/master/packages/nitro-view-shot',
+    npmPkg: 'nitro-view-shot',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/dannyhw/storybook-nitroui/tree/main/packages/storybook-nitroui-containers',
     ios: true,
     android: true,
@@ -199,6 +205,16 @@
     android: true,
   },
   {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-web-compat',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-e2ee',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/qusaieilouti99/nitro-ui-webrtc/tree/main/packages/nitro-ui-webrtc-screen',
     ios: true,
     android: true,
@@ -242,8 +258,76 @@
     android: true,
   },
   {
+    githubUrl: 'https://github.com/nhonn/nitro-device-info/tree/master/packages/nitro-device-info',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/trentiums/nitro-ui-contacts',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gerzonc/nitro-spline',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/software-mansion/react-native-audio-api/tree/feat%2Fnitro-example-app/packages/nitro-audio-api',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/ramssutharr/nitro-collapsible-tabs',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-biometrics/tree/main/package',
+    npmPkg: 'nitro-ui-biometrics',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield-cli',
+    ios: true,
+    android: true,
+    dev: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-local-auth/tree/master/packages/nitro-local-auth',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-sketch/tree/master/packages/nitro-ui-sketch',
+    npmPkg: 'nitro-ui-sketch',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitro-ui-background-downloader',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/JaydeepAgravat/nitro-ui-notifications/tree/main/package',
+    npmPkg: 'nitro-ui-notifications',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/EricPKerr/nitro-geolocation',
+    ios: true,
+    android: true,
+  },
+  {
     githubUrl: 'https://github.com/yash-vaghela21/nitro-ui-media-picker/tree/main/packages/nitro-ui-media-picker',
-    npmPkg: 'nitro-ui-media-picker',
     ios: true,
     android: true,
   },
