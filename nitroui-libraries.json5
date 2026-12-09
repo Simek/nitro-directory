@@ -414,4 +414,17 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/VanitasCaesar1/torq/tree/main/packages/nitro-ui-torq',
+    npmPkg: 'nitro-ui-torq',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/VanitasCaesar1/torq/tree/main/packages/torq-cli',
+    npmPkg: 'torq-cli',
+    ios: true,
+    android: true,
+    dev: true,
+  },
 ]
