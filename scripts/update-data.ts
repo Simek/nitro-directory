@@ -14,6 +14,7 @@ const npmMaxAttempts = 4;
 type DownloadPeriod = 'last-week' | 'last-month';
 type NpmPackageDownload = { downloads?: number; error?: string } | null;
 type NpmDownloadsResponse = NpmPackageDownload | Record<string, NpmPackageDownload>;
+type NpmRegistryLatest = { dist?: { unpackedSize?: number } } | null;
 
 async function readEntries(): Promise<DirectoryEntry[]> {
   const parsed: unknown = Bun.JSON5.parse(await Bun.file(inputPath).text());
@@ -183,7 +184,7 @@ async function fetchNpmJson<T>(url: string): Promise<T | null> {
       response = await fetch(url);
     } catch (error) {
       if (attempt === npmMaxAttempts - 1) {
-        throw new Error(`npm downloads request failed for ${url}`, { cause: error });
+        throw new Error(`npm request failed for ${url}`, { cause: error });
       }
 
       await Bun.sleep(500 * 2 ** attempt + Math.random() * 250);
@@ -208,7 +209,7 @@ async function fetchNpmJson<T>(url: string): Promise<T | null> {
     await Bun.sleep(getNpmRetryDelay(response, attempt));
   }
 
-  throw new Error(`npm downloads request exhausted retries for ${url}`);
+  throw new Error(`npm request exhausted retries for ${url}`);
 }
 
 function isNpmPackageDownload(response: NpmDownloadsResponse): response is Exclude<NpmPackageDownload, null> {
@@ -275,6 +276,28 @@ async function fetchDownloads(packageNames: string[], period: DownloadPeriod): P
   return downloads;
 }
 
+async function fetchPackageSizes(packageNames: string[]): Promise<Map<string, number | null>> {
+  const uniqueNames = [...new Set(packageNames)];
+  const sizes = new Map<string, number | null>();
+
+  await Promise.all(
+    uniqueNames.map(async packageName => {
+      const packageData = await fetchNpmJson<NpmRegistryLatest>(
+        `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`
+      );
+      const size = packageData?.dist?.unpackedSize;
+
+      if (size !== undefined && (!Number.isFinite(size) || size < 0)) {
+        throw new Error(`npm registry returned an invalid unpacked size for ${packageName}`);
+      }
+
+      sizes.set(packageName, size ?? null);
+    })
+  );
+
+  return sizes;
+}
+
 async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
   const { owner, repo, ref, packagePath } = getRepositoryCoordinates(entry.githubUrl);
 
@@ -324,17 +347,20 @@ async function main() {
   }
 
   const npmPackages = enrichedEntries.flatMap(entry => (entry.npmPkg ? [entry.npmPkg] : []));
-  const [lastWeekDownloads, lastMonthDownloads] = await Promise.all([
+  const [lastWeekDownloads, lastMonthDownloads, packageSizes] = await Promise.all([
     fetchDownloads(npmPackages, 'last-week'),
     fetchDownloads(npmPackages, 'last-month'),
+    fetchPackageSizes(npmPackages),
   ]);
   const outputEntries = enrichedEntries.map(entry => {
     const lastWeek = entry.npmPkg ? (lastWeekDownloads.get(entry.npmPkg) ?? null) : null;
     const lastMonth = entry.npmPkg ? (lastMonthDownloads.get(entry.npmPkg) ?? null) : null;
+    const npmPackageSizeBytes = entry.npmPkg ? (packageSizes.get(entry.npmPkg) ?? null) : null;
 
     return {
       ...entry,
       npmDownloads: lastWeek === null || lastMonth === null ? null : { lastWeek, lastMonth },
+      npmPackageSizeBytes,
     };
   });
 

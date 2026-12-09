@@ -24,6 +24,7 @@ export type EnrichedEntry = DirectoryEntry & {
   pushedAt: string | null;
   archived: boolean;
   npmDownloads?: { lastWeek: number; lastMonth: number } | null;
+  npmPackageSizeBytes?: number | null;
 };
 
 export type GitHubRepository = {

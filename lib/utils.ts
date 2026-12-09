@@ -14,6 +14,18 @@ export const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
   hourCycle: 'h24',
 });
 
+export function formatBytes(bytes: number): string {
+  if (bytes === 0) {
+    return '0 B';
+  }
+
+  const units = ['B', 'kB', 'MB', 'GB', 'TB'];
+  const unitIndex = Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1);
+  const value = Number((bytes / 1000 ** unitIndex).toFixed(2));
+
+  return `${value} ${units[unitIndex]}`;
+}
+
 export function tw(...classes: (string | false | null | undefined)[]) {
   return twMerge(classes.filter(Boolean).join(' '));
 }

@@ -5,6 +5,7 @@ import {
   GitForkIcon,
   GithubLogoIcon,
   GlobeIcon,
+  PackageIcon,
   StarIcon,
 } from '@phosphor-icons/react/ssr';
 
@@ -12,7 +13,14 @@ import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
 import Tooltip from '~/components/Tooltip';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
-import { countFormatter, dateFormatter, dateTimeFormatter, isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
+import {
+  countFormatter,
+  dateFormatter,
+  dateTimeFormatter,
+  formatBytes,
+  isRepositoryOrReadmeUrl,
+  tw,
+} from '~/lib/utils';
 
 type Props = {
   library: EnrichedEntry;
@@ -43,6 +51,12 @@ export default function LibraryTile({ library }: Props) {
       label: 'Forks',
       value: countFormatter.format(library.forks),
       Icon: GitForkIcon,
+    },
+    library.npmPackageSizeBytes != null && {
+      label: 'Package size',
+      value: formatBytes(library.npmPackageSizeBytes),
+      Icon: PackageIcon,
+      href: library.npmPkg ? `https://www.npmjs.com/package/${library.npmPkg}?activeTab=code` : undefined,
     },
     {
       label: 'License',
