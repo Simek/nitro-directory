@@ -3,11 +3,13 @@
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-mmkv',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-networking',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-ffigen',
@@ -17,6 +19,7 @@
   {
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-ui-glass',
     ios: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/margelo/nitro-sqlite/tree/main/packages/nitro-sqlite',
@@ -38,6 +41,7 @@
     githubUrl: 'https://github.com/DorianMazur/nitro-screen-choreography',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/DewXIT/nitro-ui-haptics/tree/main/package',
@@ -70,6 +74,7 @@
     githubUrl: 'https://github.com/DorianMazur/nitro-motion',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/DorianMazur/nitro-keychain',
@@ -93,6 +98,7 @@
     githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitrowind',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitrowind-native',
@@ -314,6 +320,7 @@
     githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitro-ui-background-downloader',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/JaydeepAgravat/nitro-ui-notifications/tree/main/package',
@@ -366,6 +373,7 @@
     npmPkg: 'nitro-ui-file-system',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/jonstuebe/nitro-ui-image-picker/tree/main/package',
