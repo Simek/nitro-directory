@@ -23,6 +23,7 @@ export type EnrichedEntry = DirectoryEntry & {
   updatedAt: string;
   pushedAt: string | null;
   archived: boolean;
+  changelogUrl?: string;
   npmDownloads?: { lastWeek: number; lastMonth: number } | null;
   npmPackageSizeBytes?: number | null;
 };
@@ -45,6 +46,11 @@ export type GitHubRepository = {
 export type GitHubContent = {
   content: string;
   encoding: string;
+};
+
+export type GitHubTree = {
+  truncated: boolean;
+  tree: { path: string; type: string }[];
 };
 
 export type PackageMetadata = {

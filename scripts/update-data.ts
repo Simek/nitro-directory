@@ -3,8 +3,10 @@ import {
   type EnrichedEntry,
   type GitHubContent,
   type GitHubRepository,
+  type GitHubTree,
   type PackageMetadata,
 } from '~/lib/types';
+import { getChangelogPathPriorities } from '~/lib/utils';
 
 const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
 const outputPath = `${import.meta.dir}/../public/data.json`;
@@ -159,6 +161,37 @@ async function fetchPackageMetadata(
   return JSON.parse(Buffer.from(content.content, 'base64').toString('utf8'));
 }
 
+async function fetchChangelogUrl(
+  owner: string,
+  repo: string,
+  ref: string,
+  packagePath: string
+): Promise<string | undefined> {
+  const treeUrl = new URL(
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(ref)}`
+  );
+  treeUrl.searchParams.set('recursive', '1');
+  const { tree, truncated } = await fetchJson<GitHubTree>(treeUrl.toString(), getGitHubHeaders());
+  const changelogPaths = tree
+    .filter(({ path, type }) => type === 'blob' && path.split('/').at(-1) === 'CHANGELOG.md')
+    .map(({ path }) => path);
+  const changelogPath = changelogPaths.sort((a, b) => {
+    const [aDirectory, aDepth] = getChangelogPathPriorities(a, packagePath);
+    const [bDirectory, bDepth] = getChangelogPathPriorities(b, packagePath);
+    return aDirectory - bDirectory || aDepth - bDepth || a.localeCompare(b);
+  })[0];
+
+  if (changelogPath) {
+    const encodedRef = ref.split('/').map(encodeURIComponent).join('/');
+    const encodedPath = changelogPath.split('/').map(encodeURIComponent).join('/');
+    return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/blob/${encodedRef}/${encodedPath}`;
+  }
+
+  if (truncated) {
+    throw new Error(`GitHub returned a truncated file tree for ${owner}/${repo}; changelog availability is unknown`);
+  }
+}
+
 function getNpmRetryDelay(response: Response, attempt: number): number {
   const retryAfter = response.headers.get('retry-after');
   let retryAfterMs = 0;
@@ -303,7 +336,11 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
 
   try {
     const repository = await fetchRepository(owner, repo);
-    const packageMetadata = await fetchPackageMetadata(owner, repo, ref || repository.default_branch, packagePath);
+    const packageRef = ref || repository.default_branch;
+    const [packageMetadata, changelogUrl] = await Promise.all([
+      fetchPackageMetadata(owner, repo, packageRef, packagePath),
+      fetchChangelogUrl(owner, repo, packageRef, packagePath),
+    ]);
 
     if (packageMetadata.private === true) {
       throw new Error(`${owner}/${repo}${packagePath ? `/${packagePath}` : ''}/package.json is marked private`);
@@ -315,6 +352,7 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
       ...entry,
       npmPkg,
       version: packageMetadata.version,
+      changelogUrl,
       description: packageMetadata.description ?? repository.description,
       license: packageMetadata.license,
       homepage: packageMetadata.homepage,

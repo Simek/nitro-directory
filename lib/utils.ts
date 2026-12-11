@@ -43,6 +43,21 @@ export function compareLibraries(a: EnrichedEntry, b: EnrichedEntry, sort: Libra
   }
 }
 
+export function getChangelogPathPriorities(path: string, packagePath: string): [number, number] {
+  const separator = path.lastIndexOf('/');
+  const directory = separator < 0 ? '' : path.slice(0, separator);
+  const directoryPriority =
+    directory === packagePath
+      ? 0
+      : directory === ''
+        ? 1
+        : packagePath && directory.startsWith(`${packagePath}/`)
+          ? 2
+          : 3;
+
+  return [directoryPriority, directory.split('/').length];
+}
+
 export function isRepositoryOrReadmeUrl(href: string, repositoryUrls: (string | undefined)[]) {
   try {
     const url = new URL(href);
