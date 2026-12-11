@@ -435,4 +435,9 @@
     android: true,
     dev: true,
   },
+  {
+    githubUrl: 'https://github.com/tastydev/nitro-nfc/tree/master/packages/nitro-nfc',
+    ios: true,
+    android: true,
+  },
 ]
