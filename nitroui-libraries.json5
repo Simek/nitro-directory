@@ -243,18 +243,6 @@
     macos: true,
   },
   {
-    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-compat',
-    ios: true,
-    android: true,
-    macos: true,
-  },
-  {
-    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-network-info',
-    ios: true,
-    android: true,
-    macos: true,
-  },
-  {
     githubUrl: 'https://github.com/gugell/app-kit/tree/main/packages/core',
     npmPkg: '@gugell/nitro-ui-action-sheet',
     ios: true,
@@ -453,5 +441,17 @@
     githubUrl: 'https://github.com/tastydev/nitro-nfc/tree/master/packages/nitro-nfc',
     ios: true,
     android: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-compat',
+    ios: true,
+    android: true,
+    macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-network-info',
+    ios: true,
+    android: true,
+    macos: true,
   },
 ]
