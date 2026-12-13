@@ -234,11 +234,25 @@
     githubUrl: 'https://github.com/rohanskalkat/better-auth-nitro-ui',
     ios: true,
     android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-web-browser',
     ios: true,
     android: true,
+    macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-compat',
+    ios: true,
+    android: true,
+    macos: true,
+  },
+  {
+    githubUrl: 'https://github.com/rohanskalkat/nitro-packages/tree/main/packages/nitro-network-info',
+    ios: true,
+    android: true,
+    macos: true,
   },
   {
     githubUrl: 'https://github.com/gugell/app-kit/tree/main/packages/core',
