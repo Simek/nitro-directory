@@ -30,6 +30,11 @@
         "title": "Package supports macOS",
         "default": false
       },
+      "windows": {
+        "type": "boolean",
+        "title": "Package supports Windows",
+        "default": false
+      },
       "dev": {
         "type": "boolean",
         "title": "Package is a Development Tool (should be installed as `devDependency` or used via `npx/bunx`)",

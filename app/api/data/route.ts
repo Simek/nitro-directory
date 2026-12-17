@@ -12,7 +12,7 @@ function isLibrarySort(value: string): value is LibrarySort {
 }
 
 function isLibraryPlatform(value: string): value is LibraryPlatform {
-  return value === 'android' || value === 'ios' || value === 'macos';
+  return value === 'android' || value === 'ios' || value === 'macos' || value === 'windows';
 }
 
 export function GET(request: Request) {
@@ -35,7 +35,7 @@ export function GET(request: Request) {
   }
 
   if (platformValues.some(value => !isLibraryPlatform(value))) {
-    return Response.json({ error: 'Platform must be one of: `android`, `ios` or `macos`.' }, ERROR_HEADERS);
+    return Response.json({ error: 'Platform must be one of: `android`, `ios`, `macos` or `windows`.' }, ERROR_HEADERS);
   }
 
   const platforms = platformValues.filter(isLibraryPlatform);

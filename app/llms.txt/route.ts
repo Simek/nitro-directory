@@ -9,6 +9,7 @@ const PLATFORM_LABELS = {
   android: 'Android',
   ios: 'iOS',
   macos: 'macOS',
+  windows: 'Windows',
 } satisfies Record<LibraryPlatform, string>;
 
 const libraries = (data as EnrichedEntry[])
@@ -38,7 +39,7 @@ export function GET() {
 
 - Search as JSON: ${SITE_URL}/api/data
   - \`q\`: matches the package name, description or GitHub URL.
-  - \`platform\`: \`android\`, \`ios\` and/or \`macos\`, comma-separated or repeated. Matches packages supporting any of them.
+  - \`platform\`: \`android\`, \`ios\`, \`macos\` and/or \`windows\`, comma-separated or repeated. Matches packages supporting any of them.
   - \`sort\`: \`updated\` (default), \`added\`, \`downloads\` or \`stars\`. \`direction\`: \`desc\` (default) or \`asc\`.
   - \`page\`: results come 20 per page. The response is \`{ data, pagination: { currentPage, pageSize, totalItems, totalPages } }\`.
   - Each entry includes \`npmPkg\`, \`githubUrl\`, \`description\`, supported platforms, npm downloads and GitHub stars.

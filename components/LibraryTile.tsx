@@ -138,6 +138,7 @@ export default function LibraryTile({ library }: Props) {
           {library.android && <LibraryBadge label="Android" />}
           {library.ios && <LibraryBadge label="iOS" />}
           {library.macos && <LibraryBadge label="macOS" />}
+          {library.windows && <LibraryBadge label="Windows" />}
           {library.dev && <LibraryBadge label="Developer tool" />}
         </div>
         <p className="text-muted/60 text-sm leading-6">{library.description ?? 'No description provided yet.'}</p>

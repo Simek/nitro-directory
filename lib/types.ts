@@ -6,6 +6,7 @@ export type DirectoryEntry = {
   ios?: boolean;
   android?: boolean;
   macos?: boolean;
+  windows?: boolean;
   dev?: boolean;
 };
 
@@ -76,7 +77,7 @@ export type LibraryMetric = {
 };
 
 export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars';
-export type LibraryPlatform = 'android' | 'ios' | 'macos';
+export type LibraryPlatform = 'android' | 'ios' | 'macos' | 'windows';
 
 export type PaginatedLibrariesResponse = {
   data: EnrichedEntry[];
