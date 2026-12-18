@@ -24,6 +24,16 @@ type NpmRegistryLatest = {
   };
 } | null;
 
+class HttpRequestError extends Error {
+  constructor(
+    readonly status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = 'HttpRequestError';
+  }
+}
+
 async function readEntries(): Promise<DirectoryEntry[]> {
   const parsed: unknown = Bun.JSON5.parse(await Bun.file(inputPath).text());
 
@@ -133,7 +143,10 @@ async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T> {
 
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`);
+    throw new HttpRequestError(
+      response.status,
+      `Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`
+    );
   }
 
   return (await response.json()) as T;
@@ -337,7 +350,7 @@ async function fetchLatestPackages(packageNames: string[]): Promise<Map<string, 
   return packages;
 }
 
-async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
+async function enrichEntry(entry: DirectoryEntry, skipNotFound = false): Promise<EnrichedEntry | null> {
   const { owner, repo, ref, packagePath } = getRepositoryCoordinates(entry.githubUrl);
 
   try {
@@ -379,6 +392,11 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
       archived: repository.archived,
     };
   } catch (error) {
+    if (skipNotFound && error instanceof HttpRequestError && error.status === 404) {
+      console.error(`${entry.npmPkg ?? `${owner}/${repo}`} - 404 Not Found`);
+      return null;
+    }
+
     throw new Error(`Failed to update ${entry.githubUrl}: ${error instanceof Error ? error.message : String(error)}`, {
       cause: error,
     });
@@ -389,7 +407,8 @@ async function main() {
   const checkChanged = Bun.argv.includes('--check-changed');
   const entries = await readEntries();
   const entriesToFetch = checkChanged ? await readChangedEntries(entries) : entries;
-  const enrichedEntries = await Promise.all(entriesToFetch.map(enrichEntry));
+  const updatedEntries = await Promise.all(entriesToFetch.map(entry => enrichEntry(entry, !checkChanged)));
+  const enrichedEntries = updatedEntries.filter((entry): entry is EnrichedEntry => entry !== null);
 
   if (checkChanged) {
     console.log(`Validated ${enrichedEntries.length} changed package entries.`);

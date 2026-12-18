@@ -345,8 +345,8 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/sakhnyuk/nucss/tree/main/packages/core',
-    npmPkg: '@nucss/core',
+    githubUrl: 'https://github.com/sakhnyuk/nucss/tree/main/packages/nitro-ui',
+    npmPkg: '@nucss/nitro-ui',
     ios: true,
     android: true,
   },
