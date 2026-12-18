@@ -11,7 +11,7 @@ bun i
 bun dev
 ```
 
-Run `bun lint` and `bun typecheck` before submitting your changes.
+Run `bun lint` before submitting your changes.
 
 ## Contributing
 

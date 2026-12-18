@@ -6,7 +6,7 @@
     { "name": "react-doctor", "specifier": "oxlint-plugin-react-doctor" }
   ],
   "ignorePatterns": [],
-  "options": { "reportUnusedDisableDirectives": "error", "typeAware": true },
+  "options": { "reportUnusedDisableDirectives": "error", "typeAware": true, "typeCheck": true },
   "rules": {
     "branches-sharing-code": "error",
     "curly": "error",

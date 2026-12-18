@@ -9,14 +9,13 @@
     "start": "next start",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
-    "typecheck": "bun check",
     "data:validate": "bun run scripts/validate-data.ts",
     "data:update": "bun run scripts/update-data.ts"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
     "@phosphor-icons/react": "^2.1.10",
-    "next": "16.5.2",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "swr": "^2.5.1",
@@ -33,9 +32,8 @@
     "oxlint": "^1.98.0",
     "oxlint-plugin-golden": "^0.1.2",
     "oxlint-plugin-react-doctor": "^0.9.23",
-    "oxlint-tsgolint": "^7.0.2009",
     "tailwindcss": "4.3.5",
-    "typescript": "^7.0.2"
+    "tsrs": "^7.1.0"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
