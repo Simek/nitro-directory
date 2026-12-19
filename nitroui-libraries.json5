@@ -512,4 +512,10 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-toast-message/tree/master/packages/nitro-ui-toast-message',
+    npmPkg: 'nitro-ui-toast-message',
+    ios: true,
+    android: true,
+  },
 ]
