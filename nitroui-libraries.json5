@@ -518,4 +518,10 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-revenuecat/tree/master/packages/nitro-ui-revenuecat',
+    npmPkg: 'nitro-ui-revenuecat',
+    ios: true,
+    android: true,
+  },
 ]
