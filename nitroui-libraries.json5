@@ -483,12 +483,6 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-ui-revenuecat/tree/master/packages/nitro-ui-revenuecat',
-    npmPkg: 'nitro-ui-revenuecat',
-    ios: true,
-    android: true,
-  },
-  {
     githubUrl: 'https://github.com/JaydeepAgravat/nitro-ui-card-swipe/tree/main/package',
     npmPkg: 'nitro-ui-card-swipe',
     ios: true,
@@ -515,6 +509,12 @@
   {
     githubUrl: 'https://github.com/Online13/nitro-ui-kit/tree/main/packages/pressable',
     npmPkg: 'nitro-ui-pressable',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-revenuecat/tree/master/packages/nitro-ui-revenuecat',
+    npmPkg: 'nitro-ui-revenuecat',
     ios: true,
     android: true,
   },
