@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "ajv": "^8.20.0",
