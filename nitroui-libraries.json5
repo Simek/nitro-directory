@@ -525,11 +525,6 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/nhonn/nitro-ui-dynamic-app-icon/tree/master/packages/nitro-ui-dynamic-app-icon',
-    ios: true,
-    android: true,
-  },
-  {
     githubUrl: 'https://github.com/Online13/nitro-ui-kit/tree/main/packages/layer',
     npmPkg: 'nitro-ui-layer',
     ios: true,
@@ -564,5 +559,10 @@
   {
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-ui-swiftui',
     ios: true,
+  },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-dynamic-app-icon/tree/master/packages/nitro-ui-dynamic-app-icon',
+    ios: true,
+    android: true,
   },
 ]
