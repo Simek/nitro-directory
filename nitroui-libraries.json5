@@ -560,4 +560,9 @@
     githubUrl: 'https://github.com/margelo/nitro-ui/tree/main/packages/nitro-ui-swiftui',
     ios: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-godot/tree/master/packages/nitro-ui-godot',
+    ios: true,
+    android: true,
+  },
 ]
