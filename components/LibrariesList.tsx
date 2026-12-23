@@ -108,12 +108,7 @@ export default function LibrariesList({
             <span id="libraries-sort-label" className="sr-only">
               Sort packages
             </span>
-            <Select
-              labelledBy="libraries-sort-label"
-              options={sortOptions}
-              value={sort}
-              onChange={onSortChange}
-            />
+            <Select labelledBy="libraries-sort-label" options={sortOptions} value={sort} onChange={onSortChange} />
           </div>
           <Tooltip content="Toggle sort direction">
             <button
