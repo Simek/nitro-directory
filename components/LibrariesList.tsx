@@ -1,7 +1,6 @@
 'use client';
 
 import { SortAscendingIcon, SortDescendingIcon } from '@phosphor-icons/react/ssr';
-import { useState } from 'react';
 import useSWR from 'swr';
 
 import LibrariesErrorBox from '~/components/LibrariesErrorBox';
@@ -11,7 +10,7 @@ import Pagination from '~/components/Pagination';
 import Select, { type SelectOption } from '~/components/Select';
 import Tooltip from '~/components/Tooltip';
 import { FOCUS_ACTIVE_CLASSES } from '~/lib/style';
-import { type LibrarySort, type PaginatedLibrariesResponse } from '~/lib/types';
+import { type LibrarySort, type LibrarySortDirection, type PaginatedLibrariesResponse } from '~/lib/types';
 import { countFormatter, tw } from '~/lib/utils';
 
 const sortOptions: readonly SelectOption<LibrarySort>[] = [
@@ -24,14 +23,24 @@ const sortOptions: readonly SelectOption<LibrarySort>[] = [
 type Props = {
   page: number;
   query: string;
+  sort: LibrarySort;
+  sortDirection: LibrarySortDirection;
   onPageChange: (page: number) => void;
   onQueryChange: (query: string) => void;
+  onSortChange: (sort: LibrarySort) => void;
+  onSortDirectionChange: (direction: LibrarySortDirection) => void;
 };
 
-export default function LibrariesList({ page, query, onPageChange, onQueryChange }: Props) {
-  const [sort, setSort] = useState<LibrarySort>('updated');
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
-
+export default function LibrariesList({
+  page,
+  query,
+  sort,
+  sortDirection,
+  onPageChange,
+  onQueryChange,
+  onSortChange,
+  onSortDirectionChange,
+}: Props) {
   const searchParams = new URLSearchParams({
     page: String(page),
     sort,
@@ -103,20 +112,14 @@ export default function LibrariesList({ page, query, onPageChange, onQueryChange
               labelledBy="libraries-sort-label"
               options={sortOptions}
               value={sort}
-              onChange={nextSort => {
-                onPageChange(1);
-                setSort(nextSort);
-              }}
+              onChange={onSortChange}
             />
           </div>
           <Tooltip content="Toggle sort direction">
             <button
               type="button"
               aria-label={`Sort ${sortDirection === 'asc' ? 'descending' : 'ascending'} (currently ${sortDirection})`}
-              onClick={() => {
-                onPageChange(1);
-                setSortDirection(direction => (direction === 'asc' ? 'desc' : 'asc'));
-              }}
+              onClick={() => onSortDirectionChange(sortDirection === 'asc' ? 'desc' : 'asc')}
               className={tw(
                 'border-rule bg-paper-raised text-muted flex size-9 shrink-0 cursor-pointer items-center justify-center border shadow-xs transition-[border]',
                 'hover:border-pencil/50',

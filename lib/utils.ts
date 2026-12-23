@@ -1,6 +1,12 @@
 import { twMerge } from 'tailwind-merge';
 
-import { type EnrichedEntry, type LibrarySort, type License, type PackageLicense } from '~/lib/types';
+import {
+  type EnrichedEntry,
+  type LibrarySort,
+  type LibrarySortDirection,
+  type License,
+  type PackageLicense,
+} from '~/lib/types';
 
 export const countFormatter = new Intl.NumberFormat('en-US');
 export const dateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -65,6 +71,14 @@ export function compareLibraries(a: EnrichedEntry, b: EnrichedEntry, sort: Libra
     case 'stars':
       return b.stars - a.stars;
   }
+}
+
+export function parseSort(value: string | null): LibrarySort {
+  return value === 'added' || value === 'downloads' || value === 'stars' ? value : 'updated';
+}
+
+export function parseSortDirection(value: string | null): LibrarySortDirection {
+  return value === 'asc' ? 'asc' : 'desc';
 }
 
 export function getChangelogPathPriorities(path: string, packagePath: string): [number, number] {

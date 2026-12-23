@@ -9,11 +9,14 @@ import Header from '~/components/Header';
 import LibrariesList from '~/components/LibrariesList';
 import { CONTENT_WRAPPER_CLASSES } from '~/lib/style';
 import { applyTheme } from '~/lib/theme';
-import { tw } from '~/lib/utils';
+import { type LibrarySort, type LibrarySortDirection } from '~/lib/types';
+import { parseSort, parseSortDirection, tw } from '~/lib/utils';
 
 export default function HomeScene() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<LibrarySort>('updated');
+  const [sortDirection, setSortDirection] = useState<LibrarySortDirection>('desc');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -33,14 +36,17 @@ export default function HomeScene() {
   }, []);
 
   useEffect(() => {
-    function syncQuery() {
-      setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    function syncBrowseState() {
+      const searchParams = new URLSearchParams(window.location.search);
+      setQuery(searchParams.get('q') ?? '');
+      setSort(parseSort(searchParams.get('sort')));
+      setSortDirection(parseSortDirection(searchParams.get('direction')));
       setPage(1);
     }
 
-    syncQuery();
-    window.addEventListener('popstate', syncQuery);
-    return () => window.removeEventListener('popstate', syncQuery);
+    syncBrowseState();
+    window.addEventListener('popstate', syncBrowseState);
+    return () => window.removeEventListener('popstate', syncBrowseState);
   }, []);
 
   function updateQuery(value: string) {
@@ -52,6 +58,34 @@ export default function HomeScene() {
       url.searchParams.set('q', value.trim());
     } else {
       url.searchParams.delete('q');
+    }
+
+    window.history.replaceState(null, '', url);
+  }
+
+  function updateSort(value: LibrarySort) {
+    setSort(value);
+    setPage(1);
+
+    const url = new URL(window.location.href);
+    if (value === 'updated') {
+      url.searchParams.delete('sort');
+    } else {
+      url.searchParams.set('sort', value);
+    }
+
+    window.history.replaceState(null, '', url);
+  }
+
+  function updateSortDirection(value: LibrarySortDirection) {
+    setSortDirection(value);
+    setPage(1);
+
+    const url = new URL(window.location.href);
+    if (value === 'desc') {
+      url.searchParams.delete('direction');
+    } else {
+      url.searchParams.set('direction', value);
     }
 
     window.history.replaceState(null, '', url);
@@ -70,7 +104,16 @@ export default function HomeScene() {
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
-        <LibrariesList query={query} page={page} onPageChange={setPage} onQueryChange={updateQuery} />
+        <LibrariesList
+          query={query}
+          page={page}
+          sort={sort}
+          sortDirection={sortDirection}
+          onPageChange={setPage}
+          onQueryChange={updateQuery}
+          onSortChange={updateSort}
+          onSortDirectionChange={updateSortDirection}
+        />
       </main>
       <Footer />
     </div>
