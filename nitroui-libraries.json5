@@ -565,4 +565,9 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-ui-godot/tree/master/packages/nitro-ui-godot',
+    ios: true,
+    android: true,
+  },
 ]
