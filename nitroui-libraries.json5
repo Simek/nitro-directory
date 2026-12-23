@@ -285,7 +285,7 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/software-mansion/react-native-audio-api/tree/feat%2Fnitro-example-app/packages/nitro-audio-api',
+    githubUrl: 'https://github.com/software-mansion/react-native-audio-api/tree/main/packages/nitro-audio-api',
     ios: true,
     android: true,
   },
