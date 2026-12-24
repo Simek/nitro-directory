@@ -10,7 +10,7 @@
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
     "data:validate": "bun run scripts/validate-data.ts",
-    "data:update": "bun run scripts/update-data.ts"
+    "data:update": "bun run scripts/update-data.ts && bun lint:fix"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

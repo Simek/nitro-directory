@@ -11,7 +11,10 @@ import { getChangelogPathPriorities, normalizeLicense } from '~/lib/utils';
 const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
 const outputPath = `${import.meta.dir}/../public/data.json`;
 const npmBulkLimit = 128;
-const npmMaxAttempts = 4;
+const ATTEMPTS_LIMIT = 3;
+const githubConcurrency = 20;
+const repositoryCache = new Map<string, Promise<GitHubRepository>>();
+const treeCache = new Map<string, Promise<GitHubTree>>();
 
 type DownloadPeriod = 'last-week' | 'last-month';
 type NpmPackageDownload = { downloads?: number; error?: string } | null;
@@ -33,6 +36,8 @@ class HttpRequestError extends Error {
     this.name = 'HttpRequestError';
   }
 }
+
+let githubRateLimitError: HttpRequestError | undefined;
 
 async function readEntries(): Promise<DirectoryEntry[]> {
   const parsed: unknown = Bun.JSON5.parse(await Bun.file(inputPath).text());
@@ -139,24 +144,77 @@ function getGitHubHeaders(): Headers {
 }
 
 async function fetchJson<T>(url: string, headers?: HeadersInit): Promise<T> {
-  const response = await fetch(url, { headers });
+  for (let attempt = 0; attempt < ATTEMPTS_LIMIT; attempt++) {
+    if (githubRateLimitError) {
+      throw githubRateLimitError;
+    }
 
-  if (!response.ok) {
+    let response: Response;
+
+    try {
+      response = await fetch(url, { headers });
+    } catch (error) {
+      if (githubRateLimitError) {
+        throw githubRateLimitError;
+      }
+
+      if (attempt === ATTEMPTS_LIMIT - 1) {
+        throw new Error(`GitHub request failed for ${url}`, { cause: error });
+      }
+
+      await Bun.sleep(500 * 2 ** attempt + Math.random() * 250);
+      continue;
+    }
+
+    if (response.ok) {
+      return (await response.json()) as T;
+    }
+
     const body = await response.text();
-    throw new HttpRequestError(
-      response.status,
-      `Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`
-    );
+    const rateLimited =
+      response.status === 429 ||
+      (response.status === 403 &&
+        (response.headers.get('x-ratelimit-remaining') === '0' ||
+          /secondary rate limit|rate limit exceeded/i.test(body)));
+
+    if (rateLimited) {
+      githubRateLimitError = new HttpRequestError(
+        response.status,
+        `GitHub rate limit reached; aborting remaining fetches. Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`
+      );
+      throw githubRateLimitError;
+    }
+
+    if (githubRateLimitError) {
+      throw githubRateLimitError;
+    }
+
+    if (response.status < 500 || attempt === ATTEMPTS_LIMIT - 1) {
+      throw new HttpRequestError(
+        response.status,
+        `Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`
+      );
+    }
+
+    await Bun.sleep(getRetryDelay(response, attempt));
   }
 
-  return (await response.json()) as T;
+  throw new Error(`GitHub request exhausted retries for ${url}`);
 }
 
 async function fetchRepository(owner: string, repo: string): Promise<GitHubRepository> {
-  return fetchJson<GitHubRepository>(
-    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
-    getGitHubHeaders()
-  );
+  const key = `${owner}/${repo}`;
+  let repository = repositoryCache.get(key);
+
+  if (!repository) {
+    repository = fetchJson<GitHubRepository>(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+      getGitHubHeaders()
+    );
+    repositoryCache.set(key, repository);
+  }
+
+  return repository;
 }
 
 async function fetchPackageMetadata(
@@ -190,7 +248,15 @@ async function fetchChangelogUrl(
     `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(ref)}`
   );
   treeUrl.searchParams.set('recursive', '1');
-  const { tree, truncated } = await fetchJson<GitHubTree>(treeUrl.toString(), getGitHubHeaders());
+  const treeKey = JSON.stringify([owner, repo, ref]);
+  let treeRequest = treeCache.get(treeKey);
+
+  if (!treeRequest) {
+    treeRequest = fetchJson<GitHubTree>(treeUrl.toString(), getGitHubHeaders());
+    treeCache.set(treeKey, treeRequest);
+  }
+
+  const { tree, truncated } = await treeRequest;
   const changelogPaths = tree
     .filter(({ path, type }) => type === 'blob' && path.split('/').at(-1) === 'CHANGELOG.md')
     .map(({ path }) => path);
@@ -211,7 +277,7 @@ async function fetchChangelogUrl(
   }
 }
 
-function getNpmRetryDelay(response: Response, attempt: number): number {
+function getRetryDelay(response: Response, attempt: number): number {
   const retryAfter = response.headers.get('retry-after');
   let retryAfterMs = 0;
 
@@ -229,13 +295,13 @@ function getNpmRetryDelay(response: Response, attempt: number): number {
 }
 
 async function fetchNpmJson<T>(url: string): Promise<T | null> {
-  for (let attempt = 0; attempt < npmMaxAttempts; attempt++) {
+  for (let attempt = 0; attempt < ATTEMPTS_LIMIT; attempt++) {
     let response: Response;
 
     try {
       response = await fetch(url);
     } catch (error) {
-      if (attempt === npmMaxAttempts - 1) {
+      if (attempt === ATTEMPTS_LIMIT - 1) {
         throw new Error(`npm request failed for ${url}`, { cause: error });
       }
 
@@ -254,11 +320,11 @@ async function fetchNpmJson<T>(url: string): Promise<T | null> {
     const body = await response.text();
     const retryable = response.status === 429 || response.status >= 500;
 
-    if (!retryable || attempt === npmMaxAttempts - 1) {
+    if (!retryable || attempt === ATTEMPTS_LIMIT - 1) {
       throw new Error(`Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`);
     }
 
-    await Bun.sleep(getNpmRetryDelay(response, attempt));
+    await Bun.sleep(getRetryDelay(response, attempt));
   }
 
   throw new Error(`npm request exhausted retries for ${url}`);
@@ -356,10 +422,8 @@ async function enrichEntry(entry: DirectoryEntry, skipNotFound = false): Promise
   try {
     const repository = await fetchRepository(owner, repo);
     const packageRef = ref || repository.default_branch;
-    const [packageMetadata, changelogUrl] = await Promise.all([
-      fetchPackageMetadata(owner, repo, packageRef, packagePath),
-      fetchChangelogUrl(owner, repo, packageRef, packagePath),
-    ]);
+    const packageMetadata = await fetchPackageMetadata(owner, repo, packageRef, packagePath);
+    const changelogUrl = await fetchChangelogUrl(owner, repo, packageRef, packagePath);
 
     if (packageMetadata.private === true) {
       throw new Error(`${owner}/${repo}${packagePath ? `/${packagePath}` : ''}/package.json is marked private`);
@@ -407,7 +471,25 @@ async function main() {
   const checkChanged = Bun.argv.includes('--check-changed');
   const entries = await readEntries();
   const entriesToFetch = checkChanged ? await readChangedEntries(entries) : entries;
-  const updatedEntries = await Promise.all(entriesToFetch.map(entry => enrichEntry(entry, !checkChanged)));
+  const updatedEntries: (EnrichedEntry | null)[] = [];
+
+  for (let offset = 0; offset < entriesToFetch.length; offset += githubConcurrency) {
+    const batch = entriesToFetch.slice(offset, offset + githubConcurrency);
+    console.log(`Fetching GitHub entries ${offset + 1}-${offset + batch.length}/${entriesToFetch.length}...`);
+
+    const results = await Promise.allSettled(batch.map(entry => enrichEntry(entry, !checkChanged)));
+
+    for (const result of results) {
+      if (result.status === 'rejected') {
+        throw result.reason;
+      }
+
+      updatedEntries.push(result.value);
+    }
+
+    console.log(`Fetched ${offset + batch.length}/${entriesToFetch.length} GitHub entries.`);
+  }
+
   const enrichedEntries = updatedEntries.filter((entry): entry is EnrichedEntry => entry !== null);
 
   if (checkChanged) {
@@ -415,6 +497,7 @@ async function main() {
     return;
   }
 
+  console.log('Fetching npm downloads and package metadata...');
   const npmPackages = enrichedEntries.flatMap(entry => (entry.npmPkg ? [entry.npmPkg] : []));
   const [lastWeekDownloads, lastMonthDownloads, latestPackages] = await Promise.all([
     fetchDownloads(npmPackages, 'last-week'),
@@ -440,7 +523,7 @@ async function main() {
   });
 
   await Bun.write(outputPath, `${JSON.stringify(outputEntries, null, 2)}\n`);
-  console.log(`Updated ${outputPath} with ${outputEntries.length} entries.`);
+  console.log(`Successfully updated ${outputPath} with ${outputEntries.length} entries.`);
 }
 
 await main();

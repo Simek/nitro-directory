@@ -13,17 +13,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-mmkv"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 4927,
-      "lastMonth": 19173
+      "lastWeek": 6638,
+      "lastMonth": 21984
     },
     "npmPackageSizeBytes": 41964,
     "hasProvenance": false
@@ -43,17 +43,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-networking"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 81584,
-      "lastMonth": 189182
+      "lastWeek": 97972,
+      "lastMonth": 231604
     },
     "npmPackageSizeBytes": 59603099,
     "hasProvenance": false
@@ -71,17 +71,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ffigen"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 278,
-      "lastMonth": 2330
+      "lastWeek": 252,
+      "lastMonth": 2347
     },
     "npmPackageSizeBytes": 33874,
     "hasProvenance": false
@@ -99,17 +99,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ui-glass"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 69560,
-      "lastMonth": 159387
+      "lastWeek": 81739,
+      "lastMonth": 192684
     },
     "npmPackageSizeBytes": 151614,
     "hasProvenance": false
@@ -138,8 +138,8 @@
     "pushedAt": "2026-12-22T11:53:03Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 385,
-      "lastMonth": 1102
+      "lastWeek": 501,
+      "lastMonth": 1236
     },
     "npmPackageSizeBytes": 10570238,
     "hasProvenance": false
@@ -167,8 +167,8 @@
     "pushedAt": "2026-12-02T20:47:45Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 66,
-      "lastMonth": 1803
+      "lastWeek": 44,
+      "lastMonth": 1826
     },
     "npmPackageSizeBytes": 368917,
     "hasProvenance": true
@@ -197,8 +197,8 @@
     "pushedAt": "2026-12-05T06:43:18Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 41,
-      "lastMonth": 1403
+      "lastWeek": 29,
+      "lastMonth": 1412
     },
     "npmPackageSizeBytes": 59014,
     "hasProvenance": false
@@ -227,8 +227,8 @@
     "pushedAt": "2026-12-01T19:09:12Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 16,
-      "lastMonth": 443
+      "lastWeek": 15,
+      "lastMonth": 447
     },
     "npmPackageSizeBytes": 71607,
     "hasProvenance": false
@@ -257,8 +257,8 @@
     "pushedAt": "2026-12-21T13:11:48Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 57,
-      "lastMonth": 864
+      "lastWeek": 31,
+      "lastMonth": 868
     },
     "npmPackageSizeBytes": 15331,
     "hasProvenance": true
@@ -282,8 +282,8 @@
     "pushedAt": "2026-12-02T14:03:46Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 31,
-      "lastMonth": 438
+      "lastWeek": 21,
+      "lastMonth": 448
     },
     "npmPackageSizeBytes": 32620,
     "hasProvenance": false
@@ -311,8 +311,8 @@
     "pushedAt": "2026-12-02T15:00:46Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 29,
-      "lastMonth": 1050
+      "lastWeek": 23,
+      "lastMonth": 1059
     },
     "npmPackageSizeBytes": 195555,
     "hasProvenance": false
@@ -341,8 +341,8 @@
     "pushedAt": "2026-12-21T21:16:39Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 98,
-      "lastMonth": 986
+      "lastWeek": 51,
+      "lastMonth": 991
     },
     "npmPackageSizeBytes": 22102,
     "hasProvenance": true
@@ -371,8 +371,8 @@
     "pushedAt": "2026-12-22T12:16:58Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 362,
-      "lastMonth": 1054
+      "lastWeek": 442,
+      "lastMonth": 1143
     },
     "npmPackageSizeBytes": 674018659,
     "hasProvenance": true
@@ -401,8 +401,8 @@
     "pushedAt": "2026-12-02T10:41:59Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 426
+      "lastWeek": 18,
+      "lastMonth": 428
     },
     "npmPackageSizeBytes": 150753,
     "hasProvenance": false
@@ -430,7 +430,7 @@
     "archived": false,
     "npmDownloads": {
       "lastWeek": 120,
-      "lastMonth": 855
+      "lastMonth": 873
     },
     "npmPackageSizeBytes": 408152,
     "hasProvenance": false
@@ -459,8 +459,8 @@
     "pushedAt": "2026-12-21T21:46:15Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 152,
-      "lastMonth": 1044
+      "lastWeek": 180,
+      "lastMonth": 1123
     },
     "npmPackageSizeBytes": 15227,
     "hasProvenance": true
@@ -489,8 +489,8 @@
     "pushedAt": "2026-12-22T11:08:15Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 162,
-      "lastMonth": 828
+      "lastWeek": 238,
+      "lastMonth": 983
     },
     "npmPackageSizeBytes": 185776,
     "hasProvenance": false
@@ -521,8 +521,8 @@
     "pushedAt": "2026-12-21T22:36:48Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 28,
-      "lastMonth": 643
+      "lastWeek": 24,
+      "lastMonth": 649
     },
     "npmPackageSizeBytes": 1220712,
     "hasProvenance": true
@@ -551,8 +551,8 @@
     "pushedAt": "2026-12-21T22:36:48Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 23,
-      "lastMonth": 608
+      "lastWeek": 22,
+      "lastMonth": 614
     },
     "npmPackageSizeBytes": 201183,
     "hasProvenance": true
@@ -581,8 +581,8 @@
     "pushedAt": "2026-12-22T12:56:57Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 388,
-      "lastMonth": 979
+      "lastWeek": 241,
+      "lastMonth": 999
     },
     "npmPackageSizeBytes": 104641,
     "hasProvenance": false
@@ -610,8 +610,8 @@
     "pushedAt": "2026-12-22T12:56:50Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 391,
-      "lastMonth": 1009
+      "lastWeek": 388,
+      "lastMonth": 1018
     },
     "npmPackageSizeBytes": 35770,
     "hasProvenance": false
@@ -640,8 +640,8 @@
     "pushedAt": "2026-12-22T12:57:23Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 247,
-      "lastMonth": 826
+      "lastWeek": 233,
+      "lastMonth": 833
     },
     "npmPackageSizeBytes": 20762,
     "hasProvenance": true
@@ -670,8 +670,8 @@
     "pushedAt": "2026-12-13T16:13:26Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 184,
-      "lastMonth": 2421
+      "lastWeek": 150,
+      "lastMonth": 2452
     },
     "npmPackageSizeBytes": 444273,
     "hasProvenance": true
@@ -700,8 +700,8 @@
     "pushedAt": "2026-12-13T16:13:26Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 208,
-      "lastMonth": 2391
+      "lastWeek": 159,
+      "lastMonth": 2423
     },
     "npmPackageSizeBytes": 753009,
     "hasProvenance": true
@@ -730,8 +730,8 @@
     "pushedAt": "2026-12-13T16:13:26Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 86,
-      "lastMonth": 2183
+      "lastWeek": 53,
+      "lastMonth": 2189
     },
     "npmPackageSizeBytes": 1198276,
     "hasProvenance": true
@@ -759,8 +759,8 @@
     "pushedAt": "2026-12-22T00:22:58Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 29,
-      "lastMonth": 823
+      "lastWeek": 209,
+      "lastMonth": 1014
     },
     "npmPackageSizeBytes": 1217511,
     "hasProvenance": true
@@ -786,11 +786,11 @@
     "watchers": 0,
     "createdAt": "2026-11-16T09:39:47Z",
     "updatedAt": "2026-12-09T13:38:41Z",
-    "pushedAt": "2026-12-17T20:35:17Z",
+    "pushedAt": "2026-12-23T20:06:56Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 288,
-      "lastMonth": 1110
+      "lastWeek": 99,
+      "lastMonth": 1119
     },
     "npmPackageSizeBytes": 2539082,
     "hasProvenance": false
@@ -814,11 +814,11 @@
     "watchers": 0,
     "createdAt": "2026-12-04T02:43:47Z",
     "updatedAt": "2026-12-17T15:21:27Z",
-    "pushedAt": "2026-12-22T06:43:11Z",
+    "pushedAt": "2026-12-24T07:11:18Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 546,
-      "lastMonth": 2643
+      "lastWeek": 355,
+      "lastMonth": 2678
     },
     "npmPackageSizeBytes": 1546272,
     "hasProvenance": true
@@ -842,11 +842,11 @@
     "watchers": 0,
     "createdAt": "2026-12-04T02:43:47Z",
     "updatedAt": "2026-12-17T15:21:27Z",
-    "pushedAt": "2026-12-22T06:43:11Z",
+    "pushedAt": "2026-12-24T07:11:18Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 617,
-      "lastMonth": 2685
+      "lastWeek": 372,
+      "lastMonth": 2742
     },
     "npmPackageSizeBytes": 1608596,
     "hasProvenance": true
@@ -875,8 +875,8 @@
     "pushedAt": "2026-12-22T12:57:04Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 562,
-      "lastMonth": 964
+      "lastWeek": 583,
+      "lastMonth": 998
     },
     "npmPackageSizeBytes": 134077,
     "hasProvenance": true
@@ -905,7 +905,7 @@
     "pushedAt": "2026-12-04T23:50:05Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 17,
+      "lastWeek": 8,
       "lastMonth": 362
     },
     "npmPackageSizeBytes": 111181,
@@ -935,8 +935,8 @@
     "pushedAt": "2026-12-05T17:26:00Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 408
+      "lastWeek": 15,
+      "lastMonth": 415
     },
     "npmPackageSizeBytes": 225573,
     "hasProvenance": false
@@ -965,8 +965,8 @@
     "pushedAt": "2026-12-05T16:51:03Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 423
+      "lastWeek": 8,
+      "lastMonth": 426
     },
     "npmPackageSizeBytes": 297681,
     "hasProvenance": false
@@ -995,8 +995,8 @@
     "pushedAt": "2026-12-05T16:28:30Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 10,
-      "lastMonth": 398
+      "lastWeek": 6,
+      "lastMonth": 399
     },
     "npmPackageSizeBytes": 183837,
     "hasProvenance": false
@@ -1024,8 +1024,8 @@
     "pushedAt": "2026-12-22T15:30:27Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 44,
-      "lastMonth": 838
+      "lastWeek": 27,
+      "lastMonth": 846
     },
     "npmPackageSizeBytes": 729562,
     "hasProvenance": true
@@ -1054,8 +1054,8 @@
     "pushedAt": "2026-12-07T21:34:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 48,
-      "lastMonth": 1229
+      "lastWeek": 29,
+      "lastMonth": 1235
     },
     "npmPackageSizeBytes": 80178,
     "hasProvenance": true
@@ -1084,8 +1084,8 @@
     "pushedAt": "2026-12-07T21:34:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 37,
-      "lastMonth": 1222
+      "lastWeek": 21,
+      "lastMonth": 1226
     },
     "npmPackageSizeBytes": 331376,
     "hasProvenance": true
@@ -1114,8 +1114,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 54,
-      "lastMonth": 1041
+      "lastWeek": 32,
+      "lastMonth": 1048
     },
     "npmPackageSizeBytes": 1869787,
     "hasProvenance": true
@@ -1144,8 +1144,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 46,
-      "lastMonth": 983
+      "lastWeek": 27,
+      "lastMonth": 988
     },
     "npmPackageSizeBytes": 196784,
     "hasProvenance": true
@@ -1174,8 +1174,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 31,
-      "lastMonth": 643
+      "lastWeek": 10,
+      "lastMonth": 644
     },
     "npmPackageSizeBytes": 77927,
     "hasProvenance": true
@@ -1204,8 +1204,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 700
+      "lastWeek": 12,
+      "lastMonth": 701
     },
     "npmPackageSizeBytes": 221118,
     "hasProvenance": true
@@ -1234,8 +1234,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 33,
-      "lastMonth": 943
+      "lastWeek": 15,
+      "lastMonth": 947
     },
     "npmPackageSizeBytes": 307826,
     "hasProvenance": true
@@ -1264,8 +1264,8 @@
     "pushedAt": "2026-12-08T10:15:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 30,
-      "lastMonth": 950
+      "lastWeek": 23,
+      "lastMonth": 957
     },
     "npmPackageSizeBytes": 387077,
     "hasProvenance": true
@@ -1293,8 +1293,8 @@
     "pushedAt": "2026-12-13T07:48:55Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 84,
-      "lastMonth": 1091
+      "lastWeek": 43,
+      "lastMonth": 1096
     },
     "npmPackageSizeBytes": 189327,
     "hasProvenance": false
@@ -1318,8 +1318,8 @@
     "pushedAt": "2026-12-15T14:37:38Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 261,
-      "lastMonth": 1252
+      "lastWeek": 69,
+      "lastMonth": 1265
     },
     "npmPackageSizeBytes": 335345,
     "hasProvenance": false
@@ -1348,8 +1348,8 @@
     "pushedAt": "2026-12-07T07:49:44Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 40,
-      "lastMonth": 1034
+      "lastWeek": 21,
+      "lastMonth": 1035
     },
     "npmPackageSizeBytes": 121614,
     "hasProvenance": true
@@ -1378,8 +1378,8 @@
     "pushedAt": "2026-12-07T07:49:44Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 34,
-      "lastMonth": 964
+      "lastWeek": 16,
+      "lastMonth": 965
     },
     "npmPackageSizeBytes": 15876,
     "hasProvenance": true
@@ -1408,8 +1408,8 @@
     "pushedAt": "2026-12-07T07:49:44Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 23,
-      "lastMonth": 916
+      "lastWeek": 16,
+      "lastMonth": 918
     },
     "npmPackageSizeBytes": 14530,
     "hasProvenance": true
@@ -1436,8 +1436,8 @@
     "pushedAt": "2026-12-08T14:05:09Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 148,
-      "lastMonth": 745
+      "lastWeek": 124,
+      "lastMonth": 775
     },
     "npmPackageSizeBytes": 523395,
     "hasProvenance": false
@@ -1457,17 +1457,17 @@
       "url": "git+https://github.com/nhonn/nitro-device-info.git",
       "directory": "packages/nitro-device-info"
     },
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-03T15:26:58Z",
-    "updatedAt": "2026-12-18T09:38:44Z",
+    "updatedAt": "2026-12-23T07:41:13Z",
     "pushedAt": "2026-12-22T12:56:54Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 415,
-      "lastMonth": 957
+      "lastWeek": 246,
+      "lastMonth": 965
     },
     "npmPackageSizeBytes": 55638,
     "hasProvenance": false
@@ -1495,8 +1495,8 @@
     "pushedAt": "2026-12-04T04:22:49Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 25,
-      "lastMonth": 423
+      "lastWeek": 13,
+      "lastMonth": 428
     },
     "npmPackageSizeBytes": 314778,
     "hasProvenance": false
@@ -1523,18 +1523,18 @@
     "pushedAt": "2026-12-10T15:24:00Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 12,
-      "lastMonth": 427
+      "lastWeek": 6,
+      "lastMonth": 428
     },
     "npmPackageSizeBytes": 99315,
     "hasProvenance": false
   },
   {
-    "githubUrl": "https://github.com/software-mansion/react-native-audio-api/tree/feat%2Fnitro-example-app/packages/nitro-audio-api",
+    "githubUrl": "https://github.com/software-mansion/react-native-audio-api/tree/main/packages/nitro-audio-api",
     "ios": true,
     "android": true,
     "npmPkg": "nitro-audio-api",
-    "version": "1.0.0-alpha",
+    "version": "1.0.0",
     "description": "react-native-audio-api's Web Audio API engine for NitroUI apps",
     "license": ["MIT"],
     "repository": {
@@ -1542,20 +1542,20 @@
       "url": "git+https://github.com/software-mansion/react-native-audio-api.git",
       "directory": "packages/nitro-audio-api"
     },
-    "stars": 872,
+    "stars": 873,
     "forks": 108,
-    "openIssues": 30,
+    "openIssues": 22,
     "watchers": 10,
     "createdAt": "2024-07-03T09:13:20Z",
-    "updatedAt": "2026-12-21T15:34:19Z",
-    "pushedAt": "2026-12-22T17:52:19Z",
+    "updatedAt": "2026-12-24T00:42:43Z",
+    "pushedAt": "2026-12-23T16:20:20Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 18,
-      "lastMonth": 688
+      "lastWeek": 200,
+      "lastMonth": 880
     },
-    "npmPackageSizeBytes": 7543799,
-    "hasProvenance": false
+    "npmPackageSizeBytes": 7330450,
+    "hasProvenance": true
   },
   {
     "githubUrl": "https://github.com/ramssutharr/nitro-collapsible-tabs",
@@ -1579,8 +1579,8 @@
     "pushedAt": "2026-12-04T12:18:48Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 585
+      "lastWeek": 15,
+      "lastMonth": 586
     },
     "npmPackageSizeBytes": 182196,
     "hasProvenance": false
@@ -1609,8 +1609,8 @@
     "pushedAt": "2026-12-04T17:47:20Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 19,
-      "lastMonth": 422
+      "lastWeek": 10,
+      "lastMonth": 423
     },
     "npmPackageSizeBytes": 178324,
     "hasProvenance": false
@@ -1632,15 +1632,15 @@
     },
     "stars": 4,
     "forks": 0,
-    "openIssues": 5,
+    "openIssues": 6,
     "watchers": 0,
     "createdAt": "2026-12-03T20:08:25Z",
     "updatedAt": "2026-12-07T17:45:07Z",
-    "pushedAt": "2026-12-21T22:14:20Z",
+    "pushedAt": "2026-12-24T09:44:30Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 201,
-      "lastMonth": 798
+      "lastWeek": 222,
+      "lastMonth": 829
     },
     "npmPackageSizeBytes": 662119,
     "hasProvenance": true
@@ -1663,15 +1663,15 @@
     },
     "stars": 4,
     "forks": 0,
-    "openIssues": 5,
+    "openIssues": 6,
     "watchers": 0,
     "createdAt": "2026-12-03T20:08:25Z",
     "updatedAt": "2026-12-07T17:45:07Z",
-    "pushedAt": "2026-12-21T22:14:20Z",
+    "pushedAt": "2026-12-24T09:44:30Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 184,
-      "lastMonth": 784
+      "lastWeek": 201,
+      "lastMonth": 810
     },
     "npmPackageSizeBytes": 829191,
     "hasProvenance": true
@@ -1700,8 +1700,8 @@
     "pushedAt": "2026-12-22T12:57:01Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 208,
-      "lastMonth": 597
+      "lastWeek": 206,
+      "lastMonth": 602
     },
     "npmPackageSizeBytes": 42267,
     "hasProvenance": true
@@ -1721,17 +1721,17 @@
       "url": "git+https://github.com/nhonn/nitro-ui-sketch.git",
       "directory": "packages/nitro-ui-sketch"
     },
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-05T06:02:58Z",
-    "updatedAt": "2026-12-18T09:12:03Z",
+    "updatedAt": "2026-12-23T07:41:07Z",
     "pushedAt": "2026-12-22T12:57:15Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 379,
-      "lastMonth": 768
+      "lastWeek": 376,
+      "lastMonth": 774
     },
     "npmPackageSizeBytes": 1445227,
     "hasProvenance": false
@@ -1761,8 +1761,8 @@
     "pushedAt": "2026-12-21T22:36:48Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 21,
-      "lastMonth": 520
+      "lastWeek": 16,
+      "lastMonth": 526
     },
     "npmPackageSizeBytes": 1298245,
     "hasProvenance": true
@@ -1790,8 +1790,8 @@
     "pushedAt": "2026-12-05T12:05:04Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 28,
-      "lastMonth": 691
+      "lastWeek": 24,
+      "lastMonth": 696
     },
     "npmPackageSizeBytes": 283851,
     "hasProvenance": true
@@ -1818,8 +1818,8 @@
     "pushedAt": "2026-12-20T22:09:41Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 244,
-      "lastMonth": 973
+      "lastWeek": 221,
+      "lastMonth": 992
     },
     "npmPackageSizeBytes": 2181109,
     "hasProvenance": false
@@ -1848,8 +1848,8 @@
     "pushedAt": "2026-12-12T07:14:51Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 48,
-      "lastMonth": 619
+      "lastWeek": 35,
+      "lastMonth": 627
     },
     "npmPackageSizeBytes": 328677,
     "hasProvenance": false
@@ -1859,7 +1859,7 @@
     "npmPkg": "@nucss/nitro-ui",
     "ios": true,
     "android": true,
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Real CSS for NitroUI: className on views, a compiled stylesheet, the cascade and CSS layout",
     "license": ["MIT"],
     "homepage": "https://github.com/sakhnyuk/nucss#readme",
@@ -1868,17 +1868,17 @@
       "url": "git+https://github.com/sakhnyuk/nucss.git",
       "directory": "packages/nitro-ui"
     },
-    "stars": 26,
+    "stars": 28,
     "forks": 1,
-    "openIssues": 5,
+    "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-05T08:26:50Z",
-    "updatedAt": "2026-12-22T16:27:30Z",
-    "pushedAt": "2026-12-22T12:24:17Z",
+    "updatedAt": "2026-12-22T19:05:29Z",
+    "pushedAt": "2026-12-24T04:24:16Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 672,
-      "lastMonth": 672
+      "lastWeek": 897,
+      "lastMonth": 897
     },
     "npmPackageSizeBytes": 34687073,
     "hasProvenance": true
@@ -1888,7 +1888,7 @@
     "npmPkg": "@nucss/tailwind",
     "ios": true,
     "android": true,
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Tailwind CSS 4 for nucss (NitroUI and React Native Fabric): Tailwind's own compiler in front of nucss's",
     "license": ["MIT"],
     "homepage": "https://github.com/sakhnyuk/nucss#readme",
@@ -1897,19 +1897,19 @@
       "url": "git+https://github.com/sakhnyuk/nucss.git",
       "directory": "packages/tailwind"
     },
-    "stars": 26,
+    "stars": 28,
     "forks": 1,
-    "openIssues": 5,
+    "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-05T08:26:50Z",
-    "updatedAt": "2026-12-22T16:27:30Z",
-    "pushedAt": "2026-12-22T12:24:17Z",
+    "updatedAt": "2026-12-22T19:05:29Z",
+    "pushedAt": "2026-12-24T04:24:16Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 895,
-      "lastMonth": 1900
+      "lastWeek": 720,
+      "lastMonth": 2139
     },
-    "npmPackageSizeBytes": 80490,
+    "npmPackageSizeBytes": 87922,
     "hasProvenance": true
   },
   {
@@ -1936,8 +1936,8 @@
     "pushedAt": "2026-12-06T17:44:14Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 18,
-      "lastMonth": 397
+      "lastWeek": 10,
+      "lastMonth": 398
     },
     "npmPackageSizeBytes": 436532,
     "hasProvenance": false
@@ -1966,8 +1966,8 @@
     "pushedAt": "2026-12-04T21:37:12Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 17,
-      "lastMonth": 349
+      "lastWeek": 10,
+      "lastMonth": 351
     },
     "npmPackageSizeBytes": 411888,
     "hasProvenance": false
@@ -1996,8 +1996,8 @@
     "pushedAt": "2026-12-05T20:15:16Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 35,
-      "lastMonth": 418
+      "lastWeek": 19,
+      "lastMonth": 422
     },
     "npmPackageSizeBytes": 272268,
     "hasProvenance": false
@@ -2027,8 +2027,8 @@
     "pushedAt": "2026-12-04T22:20:11Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 27,
-      "lastMonth": 414
+      "lastWeek": 11,
+      "lastMonth": 415
     },
     "npmPackageSizeBytes": 183331,
     "hasProvenance": false
@@ -2057,8 +2057,8 @@
     "pushedAt": "2026-12-04T22:47:36Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 41,
-      "lastMonth": 417
+      "lastWeek": 27,
+      "lastMonth": 425
     },
     "npmPackageSizeBytes": 213628,
     "hasProvenance": false
@@ -2087,8 +2087,8 @@
     "pushedAt": "2026-12-04T22:59:31Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 25,
-      "lastMonth": 418
+      "lastWeek": 17,
+      "lastMonth": 421
     },
     "npmPackageSizeBytes": 120110,
     "hasProvenance": false
@@ -2117,8 +2117,8 @@
     "pushedAt": "2026-12-04T23:58:00Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 32,
-      "lastMonth": 413
+      "lastWeek": 12,
+      "lastMonth": 415
     },
     "npmPackageSizeBytes": 342258,
     "hasProvenance": false
@@ -2146,7 +2146,7 @@
     "pushedAt": "2026-12-04T21:21:58Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 20,
+      "lastWeek": 7,
       "lastMonth": 407
     },
     "npmPackageSizeBytes": 345290,
@@ -2176,7 +2176,7 @@
     "pushedAt": "2026-12-05T20:52:27Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 19,
+      "lastWeek": 10,
       "lastMonth": 405
     },
     "npmPackageSizeBytes": 287407,
@@ -2206,8 +2206,8 @@
     "pushedAt": "2026-12-05T20:06:31Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 17,
-      "lastMonth": 399
+      "lastWeek": 12,
+      "lastMonth": 402
     },
     "npmPackageSizeBytes": 124549,
     "hasProvenance": false
@@ -2236,8 +2236,8 @@
     "pushedAt": "2026-12-05T17:19:17Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 33,
-      "lastMonth": 425
+      "lastWeek": 13,
+      "lastMonth": 426
     },
     "npmPackageSizeBytes": 100448,
     "hasProvenance": false
@@ -2266,8 +2266,8 @@
     "pushedAt": "2026-12-05T16:45:37Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 40,
-      "lastMonth": 463
+      "lastWeek": 26,
+      "lastMonth": 470
     },
     "npmPackageSizeBytes": 173023,
     "hasProvenance": false
@@ -2289,15 +2289,15 @@
     },
     "stars": 1,
     "forks": 0,
-    "openIssues": 12,
+    "openIssues": 9,
     "watchers": 0,
     "createdAt": "2026-12-03T23:33:41Z",
     "updatedAt": "2026-12-04T16:25:36Z",
-    "pushedAt": "2026-12-22T17:35:57Z",
+    "pushedAt": "2026-12-23T18:48:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1051,
-      "lastMonth": 2447
+      "lastWeek": 1133,
+      "lastMonth": 2578
     },
     "npmPackageSizeBytes": 550050,
     "hasProvenance": false
@@ -2320,15 +2320,15 @@
     },
     "stars": 1,
     "forks": 0,
-    "openIssues": 12,
+    "openIssues": 9,
     "watchers": 0,
     "createdAt": "2026-12-03T23:33:41Z",
     "updatedAt": "2026-12-04T16:25:36Z",
-    "pushedAt": "2026-12-22T17:35:57Z",
+    "pushedAt": "2026-12-23T18:48:08Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1091,
-      "lastMonth": 2371
+      "lastWeek": 1167,
+      "lastMonth": 2496
     },
     "npmPackageSizeBytes": 4438871,
     "hasProvenance": false
@@ -2357,8 +2357,8 @@
     "pushedAt": "2026-12-22T03:40:39Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 224,
-      "lastMonth": 747
+      "lastWeek": 395,
+      "lastMonth": 934
     },
     "npmPackageSizeBytes": 349601,
     "hasProvenance": true
@@ -2382,8 +2382,8 @@
     "pushedAt": "2026-12-15T14:37:38Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 255,
-      "lastMonth": 632
+      "lastWeek": 52,
+      "lastMonth": 642
     },
     "npmPackageSizeBytes": 194323,
     "hasProvenance": false
@@ -2407,8 +2407,8 @@
     "pushedAt": "2026-12-15T14:37:38Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 81,
-      "lastMonth": 453
+      "lastWeek": 45,
+      "lastMonth": 455
     },
     "npmPackageSizeBytes": 158698,
     "hasProvenance": false
@@ -2437,8 +2437,8 @@
     "pushedAt": "2026-12-17T20:39:15Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 640,
-      "lastMonth": 1361
+      "lastWeek": 446,
+      "lastMonth": 1376
     },
     "npmPackageSizeBytes": 384479,
     "hasProvenance": true
@@ -2466,8 +2466,8 @@
     "pushedAt": "2026-12-21T13:45:56Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 529,
-      "lastMonth": 1256
+      "lastWeek": 273,
+      "lastMonth": 1350
     },
     "npmPackageSizeBytes": 6564,
     "hasProvenance": false
@@ -2495,8 +2495,8 @@
     "pushedAt": "2026-12-21T13:45:56Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 285,
-      "lastMonth": 836
+      "lastWeek": 66,
+      "lastMonth": 843
     },
     "npmPackageSizeBytes": 2298834,
     "hasProvenance": false
@@ -2524,8 +2524,8 @@
     "pushedAt": "2026-12-21T13:45:56Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 387,
-      "lastMonth": 1076
+      "lastWeek": 239,
+      "lastMonth": 1162
     },
     "npmPackageSizeBytes": 4882767,
     "hasProvenance": false
@@ -2554,8 +2554,8 @@
     "pushedAt": "2026-12-11T14:57:52Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 23,
-      "lastMonth": 349
+      "lastWeek": 18,
+      "lastMonth": 350
     },
     "npmPackageSizeBytes": 62498,
     "hasProvenance": false
@@ -2577,15 +2577,15 @@
     },
     "stars": 6,
     "forks": 0,
-    "openIssues": 8,
+    "openIssues": 17,
     "watchers": 0,
     "createdAt": "2026-12-06T22:38:01Z",
     "updatedAt": "2026-12-21T19:30:03Z",
-    "pushedAt": "2026-12-22T05:10:14Z",
+    "pushedAt": "2026-12-24T10:48:39Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 499,
-      "lastMonth": 1196
+      "lastWeek": 653,
+      "lastMonth": 1429
     },
     "npmPackageSizeBytes": 288214,
     "hasProvenance": true
@@ -2609,11 +2609,11 @@
     "watchers": 0,
     "createdAt": "2026-12-04T02:43:47Z",
     "updatedAt": "2026-12-17T15:21:27Z",
-    "pushedAt": "2026-12-22T06:43:11Z",
+    "pushedAt": "2026-12-24T07:11:18Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 434,
-      "lastMonth": 987
+      "lastWeek": 277,
+      "lastMonth": 1023
     },
     "npmPackageSizeBytes": 1412077,
     "hasProvenance": true
@@ -2640,8 +2640,8 @@
     "pushedAt": "2026-12-22T07:26:55Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1733733,
-      "lastMonth": 7381210
+      "lastWeek": 1859009,
+      "lastMonth": 7645823
     },
     "npmPackageSizeBytes": 1008046,
     "hasProvenance": true
@@ -2661,15 +2661,15 @@
     },
     "stars": 6,
     "forks": 0,
-    "openIssues": 8,
+    "openIssues": 17,
     "watchers": 0,
     "createdAt": "2026-12-06T22:38:01Z",
     "updatedAt": "2026-12-21T19:30:03Z",
-    "pushedAt": "2026-12-22T05:10:14Z",
+    "pushedAt": "2026-12-24T10:48:39Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 936,
-      "lastMonth": 936
+      "lastWeek": 990,
+      "lastMonth": 990
     },
     "npmPackageSizeBytes": 107060,
     "hasProvenance": true
@@ -2689,17 +2689,17 @@
       "url": "git+https://github.com/nhonn/nitro-ui-toast-message.git",
       "directory": "packages/nitro-ui-toast-message"
     },
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-19T15:20:51Z",
-    "updatedAt": "2026-12-19T15:53:09Z",
+    "updatedAt": "2026-12-23T07:41:07Z",
     "pushedAt": "2026-12-22T12:57:19Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 545,
-      "lastMonth": 545
+      "lastWeek": 578,
+      "lastMonth": 578
     },
     "npmPackageSizeBytes": 95464,
     "hasProvenance": true
@@ -2719,17 +2719,17 @@
       "url": "git+https://github.com/nhonn/nitro-ui-revenuecat.git",
       "directory": "packages/nitro-ui-revenuecat"
     },
-    "stars": 1,
+    "stars": 2,
     "forks": 0,
     "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-18T08:07:11Z",
-    "updatedAt": "2026-12-20T13:57:44Z",
+    "updatedAt": "2026-12-23T07:41:09Z",
     "pushedAt": "2026-12-22T12:57:12Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 536,
-      "lastMonth": 536
+      "lastWeek": 748,
+      "lastMonth": 748
     },
     "npmPackageSizeBytes": 396108,
     "hasProvenance": true
@@ -2749,15 +2749,15 @@
     },
     "stars": 6,
     "forks": 0,
-    "openIssues": 8,
+    "openIssues": 17,
     "watchers": 0,
     "createdAt": "2026-12-06T22:38:01Z",
     "updatedAt": "2026-12-21T19:30:03Z",
-    "pushedAt": "2026-12-22T05:10:14Z",
+    "pushedAt": "2026-12-24T10:48:39Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1060,
-      "lastMonth": 1060
+      "lastWeek": 1140,
+      "lastMonth": 1140
     },
     "npmPackageSizeBytes": 130799,
     "hasProvenance": true
@@ -2777,17 +2777,17 @@
       "url": "git+https://github.com/inthhq/inth.git",
       "directory": "packages/nitro-ui"
     },
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "openIssues": 1,
     "watchers": 0,
     "createdAt": "2026-09-04T16:30:53Z",
-    "updatedAt": "2026-12-09T20:04:31Z",
+    "updatedAt": "2026-12-23T15:47:01Z",
     "pushedAt": "2026-12-20T11:05:50Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 593,
-      "lastMonth": 1430
+      "lastWeek": 492,
+      "lastMonth": 1474
     },
     "npmPackageSizeBytes": 4571318,
     "hasProvenance": true
@@ -2805,17 +2805,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-links"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 2640,
-      "lastMonth": 5342
+      "lastWeek": 3625,
+      "lastMonth": 6644
     },
     "npmPackageSizeBytes": 49945,
     "hasProvenance": false
@@ -2833,17 +2833,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ota"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 355,
-      "lastMonth": 355
+      "lastWeek": 396,
+      "lastMonth": 396
     },
     "npmPackageSizeBytes": 202545,
     "hasProvenance": false
@@ -2861,17 +2861,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ui-widgets"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 366,
-      "lastMonth": 366
+      "lastWeek": 460,
+      "lastMonth": 460
     },
     "npmPackageSizeBytes": 205826,
     "hasProvenance": false
@@ -2889,17 +2889,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ui-material-symbols"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 356,
-      "lastMonth": 356
+      "lastWeek": 393,
+      "lastMonth": 393
     },
     "npmPackageSizeBytes": 111037,
     "hasProvenance": false
@@ -2916,19 +2916,79 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ui-swiftui"
     },
-    "stars": 1898,
-    "forks": 77,
-    "openIssues": 595,
+    "stars": 1910,
+    "forks": 78,
+    "openIssues": 592,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-22T15:40:15Z",
-    "pushedAt": "2026-12-22T17:39:05Z",
+    "updatedAt": "2026-12-24T08:03:43Z",
+    "pushedAt": "2026-12-24T02:54:32Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1377,
-      "lastMonth": 1377
+      "lastWeek": 2728,
+      "lastMonth": 2728
     },
     "npmPackageSizeBytes": 152012,
     "hasProvenance": false
+  },
+  {
+    "githubUrl": "https://github.com/nhonn/nitro-ui-dynamic-app-icon/tree/master/packages/nitro-ui-dynamic-app-icon",
+    "ios": true,
+    "android": true,
+    "npmPkg": "nitro-ui-dynamic-app-icon",
+    "version": "0.2.0",
+    "changelogUrl": "https://github.com/nhonn/nitro-ui-dynamic-app-icon/blob/master/packages/nitro-ui-dynamic-app-icon/CHANGELOG.md",
+    "description": "Switch between alternate app icons at runtime on iOS and Android in NitroUI apps, built with Nitro 1.0.",
+    "license": ["MIT"],
+    "homepage": "https://github.com/nhonn/nitro-ui-dynamic-app-icon#readme",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/nhonn/nitro-ui-dynamic-app-icon.git",
+      "directory": "packages/nitro-ui-dynamic-app-icon"
+    },
+    "stars": 1,
+    "forks": 0,
+    "openIssues": 0,
+    "watchers": 0,
+    "createdAt": "2026-12-23T06:23:56Z",
+    "updatedAt": "2026-12-23T07:43:20Z",
+    "pushedAt": "2026-12-23T07:33:09Z",
+    "archived": false,
+    "npmDownloads": {
+      "lastWeek": 498,
+      "lastMonth": 498
+    },
+    "npmPackageSizeBytes": 86200,
+    "hasProvenance": true
+  },
+  {
+    "githubUrl": "https://github.com/nhonn/nitro-ui-godot/tree/master/packages/nitro-ui-godot",
+    "ios": true,
+    "android": true,
+    "npmPkg": "nitro-ui-godot",
+    "version": "0.1.1",
+    "changelogUrl": "https://github.com/nhonn/nitro-ui-godot/blob/master/packages/nitro-ui-godot/CHANGELOG.md",
+    "description": "Godot Engine for NitroUI apps on iOS and Android, built with Nitro 1.0.",
+    "license": ["MIT"],
+    "homepage": "https://github.com/nhonn/nitro-ui-godot#readme",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/nhonn/nitro-ui-godot.git",
+      "directory": "packages/nitro-ui-godot"
+    },
+    "stars": 1,
+    "forks": 0,
+    "openIssues": 1,
+    "watchers": 0,
+    "createdAt": "2026-12-23T03:48:12Z",
+    "updatedAt": "2026-12-23T07:41:04Z",
+    "pushedAt": "2026-12-23T10:09:10Z",
+    "archived": false,
+    "npmDownloads": {
+      "lastWeek": 479,
+      "lastMonth": 479
+    },
+    "npmPackageSizeBytes": 873323,
+    "hasProvenance": true
   }
 ]
