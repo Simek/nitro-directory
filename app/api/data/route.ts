@@ -51,7 +51,7 @@ export function GET(request: Request) {
         return true;
       }
 
-      return [library.npmPkg, library.githubUrl, library.description]
+      return [library.npmPkg, library.githubUrl, library.description, ...(library.keywords ?? [])]
         .filter((value): value is string => typeof value === 'string')
         .some(value => value.toLowerCase().includes(query));
     })

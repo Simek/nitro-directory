@@ -10,9 +10,10 @@ import { getChangelogPathPriorities, normalizeLicense } from '~/lib/utils';
 
 const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
 const outputPath = `${import.meta.dir}/../public/data.json`;
-const npmBulkLimit = 128;
+const EXCLUDED_KEYWORDS = new Set(['nitro-ui', 'nitroui', 'nitro', 'nitro-modules', 'ios', 'android']);
+const NPM_BATCH = 128;
 const ATTEMPTS_LIMIT = 3;
-const githubConcurrency = 20;
+const GH_CONCURRENCY = 20;
 const repositoryCache = new Map<string, Promise<GitHubRepository>>();
 const treeCache = new Map<string, Promise<GitHubTree>>();
 
@@ -360,8 +361,8 @@ async function fetchDownloads(packageNames: string[], period: DownloadPeriod): P
   const individualNames = uniqueNames.filter(name => name.includes('/'));
   const downloads = new Map<string, number | null>();
 
-  for (let offset = 0; offset < bulkNames.length; offset += npmBulkLimit) {
-    const batch = bulkNames.slice(offset, offset + npmBulkLimit);
+  for (let offset = 0; offset < bulkNames.length; offset += NPM_BATCH) {
+    const batch = bulkNames.slice(offset, offset + NPM_BATCH);
     const encodedNames = batch.map(encodeURIComponent).join(',');
     const response = await fetchNpmJson<NpmDownloadsResponse>(
       `https://api.npmjs.org/downloads/point/${period}/${encodedNames}`
@@ -443,6 +444,7 @@ async function enrichEntry(entry: DirectoryEntry, skipNotFound = false): Promise
       version: packageMetadata.version,
       changelogUrl,
       description: packageMetadata.description ?? repository.description,
+      keywords: packageMetadata.keywords?.filter(keyword => !EXCLUDED_KEYWORDS.has(keyword.trim().toLowerCase())),
       license: normalizeLicense(packageMetadata.license),
       homepage: packageMetadata.homepage,
       repository: packageMetadata.repository ?? repository.html_url,
@@ -473,8 +475,8 @@ async function main() {
   const entriesToFetch = checkChanged ? await readChangedEntries(entries) : entries;
   const updatedEntries: (EnrichedEntry | null)[] = [];
 
-  for (let offset = 0; offset < entriesToFetch.length; offset += githubConcurrency) {
-    const batch = entriesToFetch.slice(offset, offset + githubConcurrency);
+  for (let offset = 0; offset < entriesToFetch.length; offset += GH_CONCURRENCY) {
+    const batch = entriesToFetch.slice(offset, offset + GH_CONCURRENCY);
     console.log(`Fetching GitHub entries ${offset + 1}-${offset + batch.length}/${entriesToFetch.length}...`);
 
     const results = await Promise.allSettled(batch.map(entry => enrichEntry(entry, !checkChanged)));

@@ -16,6 +16,7 @@ export type PackageLicense = string | { type?: string };
 export type EnrichedEntry = DirectoryEntry & {
   version?: string;
   description?: string | null;
+  keywords?: string[];
   license: License;
   homepage?: string;
   repository?: string | { type?: string; url?: string; directory?: string };
@@ -62,6 +63,7 @@ export type PackageMetadata = {
   name?: string;
   version?: string;
   description?: string;
+  keywords?: string[];
   private?: boolean;
   license?: PackageLicense;
   homepage?: string;
