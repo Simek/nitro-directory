@@ -570,4 +570,16 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/l2hyunwoo/react-native-nitro-device-info/tree/v2/packages/nitro-ui',
+    npmPkg: '@nitro-device-info/nitro-ui',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/l2hyunwoo/nitro-webview/tree/next/packages/nitro-ui',
+    npmPkg: '@nitro-webview/nitro-ui',
+    ios: true,
+    android: true,
+  },
 ]
