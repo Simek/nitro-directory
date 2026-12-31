@@ -18,6 +18,7 @@ const sortOptions: readonly SelectOption<LibrarySort>[] = [
   { value: 'added', label: 'Recently added' },
   { value: 'downloads', label: 'Most downloads' },
   { value: 'stars', label: 'Most stars' },
+  { value: 'size', label: 'Package size' },
 ];
 
 type Props = {
@@ -108,7 +109,13 @@ export default function LibrariesList({
             <span id="libraries-sort-label" className="sr-only">
               Sort packages
             </span>
-            <Select labelledBy="libraries-sort-label" options={sortOptions} value={sort} onChange={onSortChange} />
+            <Select
+              labelledBy="libraries-sort-label"
+              options={sortOptions}
+              value={sort}
+              onChange={onSortChange}
+              className="min-w-42"
+            />
           </div>
           <Tooltip content="Toggle sort direction">
             <button

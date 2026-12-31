@@ -8,7 +8,7 @@ const PAGE_SIZE = 20;
 const ERROR_HEADERS = { status: 400, headers: { 'Cache-Control': 'no-store' } };
 
 function isLibrarySort(value: string): value is LibrarySort {
-  return value === 'updated' || value === 'added' || value === 'downloads' || value === 'stars';
+  return value === 'updated' || value === 'added' || value === 'downloads' || value === 'stars' || value === 'size';
 }
 
 function isLibraryPlatform(value: string): value is LibraryPlatform {
@@ -27,7 +27,10 @@ export function GET(request: Request) {
   }
 
   if (!isLibrarySort(sortValue)) {
-    return Response.json({ error: 'Sort must be one of: `updated`, `added`, `downloads` or `stars`.' }, ERROR_HEADERS);
+    return Response.json(
+      { error: 'Sort must be one of: `updated`, `added`, `downloads`, `stars` or `size`.' },
+      ERROR_HEADERS
+    );
   }
 
   if (directionValue !== 'asc' && directionValue !== 'desc') {
@@ -41,21 +44,25 @@ export function GET(request: Request) {
   const platforms = platformValues.filter(isLibraryPlatform);
   const query = searchParams.get('q')?.trim().toLowerCase() ?? '';
 
-  const filteredData = (data as EnrichedEntry[])
-    .filter(library => {
-      if (platforms.length > 0 && !platforms.some(platform => library[platform])) {
-        return false;
-      }
+  const filteredData = (data as EnrichedEntry[]).filter(library => {
+    if (platforms.length > 0 && !platforms.some(platform => library[platform])) {
+      return false;
+    }
 
-      if (!query) {
-        return true;
-      }
+    if (!query) {
+      return true;
+    }
 
-      return [library.npmPkg, library.githubUrl, library.description, ...(library.keywords ?? [])]
-        .filter((value): value is string => typeof value === 'string')
-        .some(value => value.toLowerCase().includes(query));
-    })
-    .sort((a, b) => compareLibraries(a, b, sortValue) * (directionValue === 'asc' ? -1 : 1));
+    return [library.npmPkg, library.githubUrl, library.description, ...(library.keywords ?? [])]
+      .filter((value): value is string => typeof value === 'string')
+      .some(value => value.toLowerCase().includes(query));
+  });
+
+  if (sortValue !== 'added') {
+    filteredData.sort((a, b) => compareLibraries(a, b, sortValue) * (directionValue === 'asc' ? -1 : 1));
+  } else if (directionValue === 'desc') {
+    filteredData.reverse();
+  }
 
   const totalItems = filteredData.length;
   const totalPages = Math.ceil(totalItems / PAGE_SIZE);

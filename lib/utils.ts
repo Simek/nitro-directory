@@ -70,11 +70,13 @@ export function compareLibraries(a: EnrichedEntry, b: EnrichedEntry, sort: Libra
       return (b.npmDownloads?.lastMonth ?? 0) - (a.npmDownloads?.lastMonth ?? 0);
     case 'stars':
       return b.stars - a.stars;
+    case 'size':
+      return (b.npmPackageSizeBytes ?? 0) - (a.npmPackageSizeBytes ?? 0);
   }
 }
 
 export function parseSort(value: string | null): LibrarySort {
-  return value === 'added' || value === 'downloads' || value === 'stars' ? value : 'updated';
+  return value === 'added' || value === 'downloads' || value === 'stars' || value === 'size' ? value : 'updated';
 }
 
 export function parseSortDirection(value: string | null): LibrarySortDirection {

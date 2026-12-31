@@ -33,9 +33,17 @@ type Props<T extends string> = {
   onChange: (value: T) => void;
   options: readonly SelectOption<T>[];
   value: T;
+  className?: string;
 };
 
-export default function Select<T extends string>({ disabled = false, labelledBy, onChange, options, value }: Props<T>) {
+export default function Select<T extends string>({
+  disabled = false,
+  labelledBy,
+  onChange,
+  options,
+  value,
+  className,
+}: Props<T>) {
   const [open, setOpen] = useState(false);
   const [navigationActiveIndex, setNavigationActiveIndex] = useState<number | null>(null);
   const listRef = useRef<(HTMLButtonElement | null)[]>([]);
@@ -99,7 +107,8 @@ export default function Select<T extends string>({ disabled = false, labelledBy,
         className={tw(
           'border-rule bg-paper-raised text-ink flex h-9 w-full cursor-pointer items-center justify-between gap-2 border px-3 py-0 text-sm shadow-xs transition-[border] select-none',
           'hover:border-pencil/50 disabled:cursor-not-allowed disabled:opacity-60 max-sm:text-[12px]',
-          FOCUS_ACTIVE_CLASSES
+          FOCUS_ACTIVE_CLASSES,
+          className
         )}
         {...getReferenceProps({
           'aria-controls': open ? listId : undefined,

@@ -78,7 +78,7 @@ export type LibraryMetric = {
   small?: boolean;
 };
 
-export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars';
+export type LibrarySort = 'updated' | 'added' | 'downloads' | 'stars' | 'size';
 export type LibrarySortDirection = 'asc' | 'desc';
 export type LibraryPlatform = 'android' | 'ios' | 'macos' | 'windows';
 

@@ -40,7 +40,7 @@ export function GET() {
 - Search as JSON: ${SITE_URL}/api/data
   - \`q\`: matches the package name, description or GitHub URL.
   - \`platform\`: \`android\`, \`ios\`, \`macos\` and/or \`windows\`, comma-separated or repeated. Matches packages supporting any of them.
-  - \`sort\`: \`updated\` (default), \`added\`, \`downloads\` or \`stars\`. \`direction\`: \`desc\` (default) or \`asc\`.
+  - \`sort\`: \`updated\` (default), \`added\`, \`downloads\`, \`stars\` or \`size\`. \`direction\`: \`desc\` (default) or \`asc\`.
   - \`page\`: results come 20 per page. The response is \`{ data, pagination: { currentPage, pageSize, totalItems, totalPages } }\`.
   - Each entry includes \`npmPkg\`, \`githubUrl\`, \`description\`, supported platforms, npm downloads and GitHub stars.
 - \`npmPkg\` is the name to install. Use the package manager the project already uses, and read the package's README on GitHub for peer dependencies and native setup steps.
