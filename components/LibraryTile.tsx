@@ -16,9 +16,9 @@ import Tooltip from '~/components/Tooltip';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
 import {
   countFormatter,
-  dateFormatter,
   dateTimeFormatter,
   formatBytes,
+  formatRelativeTime,
   isRepositoryOrReadmeUrl,
   tw,
 } from '~/lib/utils';
@@ -121,17 +121,25 @@ export default function LibraryTile({ library }: Props) {
           <Tooltip
             content={
               <>
-                Last updated
+                <span className="text-paper dark:text-muted opacity-85">Last updated</span>
                 <br />
                 {dateTimeFormatter.format(new Date(library.updatedAt))}
+                {library.lastReleaseAt && (
+                  <>
+                    <div className="border-ink dark:border-rule mt-1.25 mb-1 border-t" />
+                    <span className="text-paper dark:text-muted opacity-85">Latest release</span>
+                    <br />
+                    {dateTimeFormatter.format(new Date(library.lastReleaseAt))}
+                  </>
+                )}
               </>
             }
             className={tw(
               'text-muted ml-auto flex items-center gap-1 self-start text-xs font-light',
               'max-sm:col-start-2 max-sm:row-start-1'
             )}>
-            <time dateTime={library.updatedAt}>{dateFormatter.format(new Date(library.updatedAt))}</time>
             <CalendarDotsIcon className="text-muted shrink-0 max-sm:hidden" aria-hidden="true" />
+            <time dateTime={library.updatedAt}>{formatRelativeTime(new Date(library.updatedAt))}</time>
           </Tooltip>
         </div>
         <div className="flex flex-wrap items-center gap-2">

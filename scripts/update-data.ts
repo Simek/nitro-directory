@@ -27,6 +27,11 @@ type NpmRegistryLatest = {
     attestations?: { provenance?: { predicateType?: string } };
   };
 } | null;
+type NpmRegistryPackage = {
+  'dist-tags'?: { latest?: string };
+  versions?: Record<string, NpmRegistryLatest>;
+  time?: Record<string, string>;
+} | null;
 
 class HttpRequestError extends Error {
   constructor(
@@ -395,16 +400,18 @@ async function fetchDownloads(packageNames: string[], period: DownloadPeriod): P
   return downloads;
 }
 
-async function fetchLatestPackages(packageNames: string[]): Promise<Map<string, NpmRegistryLatest>> {
+async function fetchLatestPackages(packageNames: string[]): Promise<Map<string, NpmRegistryPackage>> {
   const uniqueNames = [...new Set(packageNames)];
-  const packages = new Map<string, NpmRegistryLatest>();
+  const packages = new Map<string, NpmRegistryPackage>();
 
   await Promise.all(
     uniqueNames.map(async packageName => {
-      const packageData = await fetchNpmJson<NpmRegistryLatest>(
-        `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`
+      const packageData = await fetchNpmJson<NpmRegistryPackage>(
+        `https://registry.npmjs.org/${encodeURIComponent(packageName)}`
       );
-      const size = packageData?.dist?.unpackedSize;
+      const latestVersion = packageData?.['dist-tags']?.latest;
+      const latestPackage = latestVersion ? (packageData?.versions?.[latestVersion] ?? null) : null;
+      const size = latestPackage?.dist?.unpackedSize;
 
       if (size !== undefined && (!Number.isFinite(size) || size < 0)) {
         throw new Error(`npm registry returned an invalid unpacked size for ${packageName}`);
@@ -509,15 +516,23 @@ async function main() {
   const outputEntries = enrichedEntries.map(entry => {
     const lastWeek = entry.npmPkg ? (lastWeekDownloads.get(entry.npmPkg) ?? null) : null;
     const lastMonth = entry.npmPkg ? (lastMonthDownloads.get(entry.npmPkg) ?? null) : null;
-    const latestPackage = entry.npmPkg ? (latestPackages.get(entry.npmPkg) ?? null) : null;
+    const packageData = entry.npmPkg ? (latestPackages.get(entry.npmPkg) ?? null) : null;
+    const latestVersion = packageData?.['dist-tags']?.latest;
+    const latestPackage = latestVersion ? (packageData?.versions?.[latestVersion] ?? null) : null;
     const npmPackageSizeBytes = latestPackage?.dist?.unpackedSize ?? null;
     const hasProvenance =
       entry.version !== undefined &&
       latestPackage?.version === entry.version &&
-      latestPackage.dist?.attestations?.provenance?.predicateType === 'https://slsa.dev/provenance/v1';
+      latestPackage?.dist?.attestations?.provenance?.predicateType === 'https://slsa.dev/provenance/v1';
+    const lastReleaseAt = latestVersion ? packageData?.time?.[latestVersion] : undefined;
+
+    if (lastReleaseAt !== undefined && !Number.isFinite(Date.parse(lastReleaseAt))) {
+      throw new Error(`npm registry returned an invalid release date for ${entry.npmPkg}`);
+    }
 
     return {
       ...entry,
+      lastReleaseAt,
       npmDownloads: lastWeek === null || lastMonth === null ? null : { lastWeek, lastMonth },
       npmPackageSizeBytes,
       hasProvenance,

@@ -19,6 +19,7 @@ export const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
   hourCycle: 'h24',
 });
+const relativeTimeFormatter = new Intl.RelativeTimeFormat('en-US', { numeric: 'always' });
 
 export function formatBytes(bytes: number): string {
   if (bytes === 0) {
@@ -30,6 +31,26 @@ export function formatBytes(bytes: number): string {
   const value = Number((bytes / 1000 ** unitIndex).toFixed(2));
 
   return `${value} ${units[unitIndex]}`;
+}
+
+export function formatRelativeTime(date: Date): string {
+  const differenceInSeconds = (date.getTime() - Date.now()) / 1000;
+  const absoluteDifferenceInSeconds = Math.abs(differenceInSeconds);
+  const roundedAbsoluteDifferenceInSeconds = Math.round(absoluteDifferenceInSeconds);
+  const units = [
+    [60, 'second', 1],
+    [60 * 60, 'minute', 60],
+    [24 * 60 * 60, 'hour', 60 * 60],
+    [30 * 24 * 60 * 60, 'day', 24 * 60 * 60],
+    [365 * 24 * 60 * 60, 'month', 30 * 24 * 60 * 60],
+    [Number.POSITIVE_INFINITY, 'year', 365 * 24 * 60 * 60],
+  ] as const;
+  const [, unit, secondsPerUnit] =
+    units.find(([limit]) => roundedAbsoluteDifferenceInSeconds < limit) ?? units[units.length - 1];
+
+  const value = Math.round(differenceInSeconds / secondsPerUnit);
+
+  return unit === 'second' && value === 0 ? 'now' : relativeTimeFormatter.format(value, unit);
 }
 
 export function tw(...classes: (string | false | null | undefined)[]) {

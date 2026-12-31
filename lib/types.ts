@@ -26,6 +26,7 @@ export type EnrichedEntry = DirectoryEntry & {
   watchers: number;
   createdAt: string;
   updatedAt: string;
+  lastReleaseAt?: string;
   pushedAt: string | null;
   archived: boolean;
   changelogUrl?: string;
