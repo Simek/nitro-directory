@@ -582,4 +582,30 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/margelo/graph/tree/main/packages/nitro-ui-graph',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/margelo/graph/tree/main/packages/nitro-ui-graph-tgfx',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/l2hyunwoo/react-native-nitro-cookies/tree/v2/packages/nitro-ui',
+    npmPkg: '@nitro-cookies/nitro-ui',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/riteshshukla04/react-native-nitro-player/tree/main/packages/nitro-ui-player',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/anultravioletaurora/Dorisha/tree/main/packages/dorisha',
+    ios: true,
+    android: true,
+  },
 ]
